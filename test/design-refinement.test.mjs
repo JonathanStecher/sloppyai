@@ -29,6 +29,10 @@ async function refinementCase(t, regress) {
     "const workflow=request.guidance.designReview.qualityWorkflow;assert.equal(workflow.status,'not_assessed');assert.deepEqual(workflow.evidence,[]);",
     "assert.ok(workflow.checks.some(item=>item.id==='accepted_execution_transfer'));",
     "assert.ok(workflow.checks.some(item=>item.id==='demonstration_fit'));",
+    "const composition=request.guidance.designReview.productComposition;assert.equal(composition.status,'not_assessed');",
+    "assert.deepEqual(composition.requestedChanges,contract.requestedChanges);assert.deepEqual(composition.evidence,[]);",
+    "assert.ok(composition.outcomes.every(item=>item.status==='not_assessed'&&item.evidence.length===0));",
+    "assert.ok(fs.existsSync(composition.guideFile));assert.ok(composition.studyFields.includes('mobile_recomposition'));",
     "assert.ok(fs.readFileSync(workflow.acceptedExampleGuideFile,'utf8').includes('Counterexamples that must survive'));"
   ].join('\n');
   const preamble = "import fs from 'node:fs';import assert from 'node:assert/strict';const request=JSON.parse(fs.readFileSync(process.env.SLOPPYAI_REQUEST,'utf8'));";

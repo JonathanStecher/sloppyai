@@ -63,6 +63,12 @@ try {
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'accepted_execution_transfer'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'surface_purpose_and_story'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'demonstration_fit'));
+  const composition = guidance.designReview.productComposition;
+  assert.equal(composition.status, 'not_assessed');
+  assert.ok(composition.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
+  assert.ok(composition.studyFields.includes('product_anchor') && composition.studyFields.includes('mobile_recomposition'));
+  assert.equal(await readFile(composition.guideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/product-composition.md'), 'utf8'));
+  assert.ok(JSON.parse(planned.stdout).plan.includes(composition.guideFile));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'alternative_independence'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'type_and_control_language'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'proportion_and_familiarity'));
