@@ -19,7 +19,7 @@ useful features and deliberate style choices.
 - [Repair a rejected visual system](skills/sloppyai/references/identity-reset.md): compare reading experiences, typography and controls when a redesign still feels like the same layout.
 - **[About sloppy.ai](ABOUT.md):** what it helps with and why it exists.
 - **[Blog](blog/README.md):** practical guides for improving your work.
-- **[Marketing copy](marketing/README.md):** product sections, FAQ and launch copy.
+- **[Marketing copy](marketing/README.md):** website copy, product facts and announcements.
 - **[Operational UI before/after](docs/operational-ui-case-study.md):** remove duplicated chrome without losing useful information.
 
 sloppy.ai includes a portable Agent Skill, a local CLI, a reference catalogue,

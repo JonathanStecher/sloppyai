@@ -1,6 +1,6 @@
-# sloppyai: product and website copy
+# sloppy.ai product copy
 
-Ready-to-use product copy for the repository, an About section, or a future website.
+Current copy for the [sloppy.ai website](https://sloppyai.vercel.app/).
 For announcements and shorter variants, see [launch copy](launch-copy.md).
 
 ## Product description
@@ -10,92 +10,99 @@ websites and apps built with AI.
 
 ## Landing-page hero
 
-### Remove the slop from your AI project
+### Remove AI slop from your website
 
-Make your interface easier to use, replace vague writing with clear copy, and
-repair bugs and security issues. Start with what you have and keep the useful
-features that make it yours.
+A free, open-source skill for your coding agent to fix generic layouts, awkward
+copy, bugs and security issues.
 
-**Primary action:** [Use sloppyai on your project](../blog/how-to-use-sloppyai.md)
+Install the skill with:
 
-**Secondary action:** [See the worked example](../blog/how-to-use-sloppyai.md#try-the-example)
+```sh
+npx skills add JonathanStecher/sloppyai
+```
 
-## Benefits
+Use the [installation guide](../blog/how-to-use-sloppyai.md) for host setup and
+a review prompt.
 
-### Give people a clearer path
+## Supporting copy
 
-Make the main action easy to find. Repair confusing forms, unclear states and
-navigation that makes people work too hard to finish a task.
+### Use your existing project
 
-### Say what your product actually does
+Ask your coding agent to review the site, rewrite the copy or fix a specific bug
+while keeping the parts you want.
 
-Replace empty promises and repeated explanations with specific headlines,
-helpful labels and writing that answers the reader's next question.
+### See what was checked
 
-### Fix the problems behind the page
+Findings include source locations and verification steps, with failed tests and
+skipped checks kept visible.
 
-Use your coding agent to investigate bugs and security findings in the relevant
-code. Verify the behaviour after a repair, including the features people already use.
+## Website comparison caption
 
-### See what improved
+An intentionally exaggerated demo, with the same lamp, photo, €149 price and bag
+controls in both versions.
 
-Keep findings, rating changes, checks and remaining issues together. Each round
-should leave you with a concrete change you can understand and review.
+The [Aster comparison](https://sloppyai.vercel.app/examples/#aster) was built as
+a fictional illustration. The first version is deliberately overdone; it is not
+an ordinary unprimed Codex result, a controlled model comparison or a promise of
+perfect design. The two working pages use the same generated product photo,
+product facts, price and cart logic. No real order or payment can be placed.
 
 ## Who it is for
 
-- Builders improving a first version made with AI.
+- People improving a website or app built with a coding agent.
 - Developers reviewing generated code before relying on it.
-- Designers and writers refining an existing interface or page.
-- Teams making their AI-assisted review process easier to repeat.
+- Designers and writers refining an existing page.
+- Teams repeating a review across changes.
 
 ## How to start
 
-Install the skill, open your project in your coding agent, and ask it to use
-sloppyai. Begin with an audit or authorize improvements while preserving existing
-features. The [usage guide](../blog/how-to-use-sloppyai.md) includes commands,
-copyable prompts and a demonstration you can run.
+Install the skill, open your project in your coding agent and ask it to use
+sloppy.ai. Say what you want fixed and what should stay. The
+[usage guide](../blog/how-to-use-sloppyai.md) includes commands, prompts and
+a runnable CLI example.
 
-## Frequently asked questions
+## Product details for documentation
 
-### Does it work on an existing project?
+### Can it work on an existing project?
 
-Yes. Existing source, interfaces, writing and other artifacts are the starting
-point. Choose the area you want to improve and state what should be preserved.
+Yes. Start with the source, interface or writing you already have, and state what
+should be preserved.
 
 ### Which coding agents can use it?
 
-It is a portable Agent Skill, with local installers for Codex, Claude Code and
-Cursor. Other agents can follow its SKILL.md and supporting resources. The work
-available in a session depends on the host's tools and permissions.
+It is a portable Agent Skill with local installers for Codex, Claude Code and
+Cursor. Other agents can follow its SKILL.md and supporting resources. Available
+tools and permissions depend on the host.
 
-### What handles the design and security changes?
+### Who makes the changes?
 
-Your coding agent handles the broader investigation and repairs. The CLI performs
-implemented static checks and a few narrow HTML repairs, and can connect to your
-chosen reviewer, fixer and project checks. Read [coverage](../docs/compatibility.md)
-for the current boundaries.
+Your coding agent investigates and repairs the project. The CLI performs
+implemented static checks and a few narrow repairs, and can connect to configured
+reviewers, fixers and project checks. Read [coverage](../docs/compatibility.md)
+for the boundaries.
 
-### What does a rating tell me?
+### What does a rating mean?
 
 An automated rating describes implemented checks in the assessed scope. Reviewer
-ratings describe an attributed assessment with reasons and evidence. Remaining
-issues and unassessed areas stay visible alongside the numbers.
+ratings describe an attributed assessment with evidence. Remaining issues and
+unassessed areas stay visible.
 
-### What does it cost?
+### Is it free?
 
-sloppyai is MIT-licensed open-source software. Your coding agent and any external
-services you choose retain their own usage costs. The built-in helper makes no
-AI API calls or network requests.
+The toolkit is MIT-licensed open-source software. Your coding agent and any
+external services retain their own usage costs. The helper does not call AI APIs. Its default source scans read local files
+without network requests.
 
 ## Product facts for reuse
 
-- **Name:** sloppyai, written in lowercase.
+- **Name:** sloppy.ai. The technical command and skill identifier remain `sloppyai`.
 - **Source:** [JonathanStecher/sloppyai](https://github.com/JonathanStecher/sloppyai).
-- **Getting started:** [how to use sloppyai](../blog/how-to-use-sloppyai.md).
-- **Background:** [About sloppyai](../ABOUT.md).
-- **Demonstration:** the repository's authored landing-page fixture.
-- **Reference material:** catalogue entries include requirements, contextual
-  heuristics, optional techniques and definitions; coverage varies by entry.
-- **Evidence:** distinguish a static observation, a reviewer judgment and an
-  observed runtime result when describing a repair.
+- **Getting started:** [how to use sloppy.ai](../blog/how-to-use-sloppyai.md).
+- **Background:** [About sloppy.ai](../ABOUT.md).
+- **CLI demonstration:** the repository's authored landing-page fixture.
+- **Website comparison:** the deliberately exaggerated fictional Aster example,
+  separate from the CLI fixture.
+- **Reference material:** requirements, contextual heuristics, optional techniques
+  and definitions, with coverage that varies by entry.
+- **Evidence:** distinguish a source observation, a reviewer judgment and an
+  observed runtime result.
