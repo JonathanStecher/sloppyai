@@ -125,6 +125,10 @@ Match the main demonstration to the promised benefit: website-design improvement
 needs rendered output, while code, terminal and text examples remain useful for
 their corresponding outcomes.
 
+Use `visual.viewports` to include a known browser-panel or delivery size alongside
+wide and phone views. See [rendered review](docs/rendered-review.md) for bounded
+custom dimensions and the limits of that evidence.
+
 An optional brief in `.sloppyai.json` preserves the intended direction:
 
 ```json

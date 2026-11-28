@@ -245,6 +245,7 @@ export async function main(args = process.argv.slice(2)) {
           guidance.designReview.productComposition.instruction,
           `Composition study fields: ${guidance.designReview.productComposition.studyFields.join(', ')}.`,
           `Composition comparison views: ${guidance.designReview.productComposition.comparisonViews.join(', ')}.`,
+          `Delivery viewports: ${guidance.designReview.productComposition.deliveryViewports.map(view => `${view.name} ${view.width}x${view.height}`).join(', ')}.`,
           guidance.designReview.productComposition.assurance,
           `Product composition guide: ${guidance.designReview.productComposition.guideFile}`, '',
           ...(guidance.designReview.brief.audience ? [`Audience: ${short(guidance.designReview.brief.audience, 1000)}`] : []),

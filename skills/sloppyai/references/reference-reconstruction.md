@@ -70,6 +70,32 @@ behavior were not assessed. Re-open references before relying on this dated stud
 
 ## Adapt, compare and repair
 
+For a quiet lighting-product direction, the 2026-11-28 study also sampled
+[Louis Poulsen's Panthella 320 product page](https://www.louispoulsen.com/en/c/indoor-lighting/table-lamps/panthella-320-table-lamp?v=91984-5744172655-01)
+on desktop and phone, including one lower phone view. The unobstructed desktop
+sample placed a contained product view and thumbnail rail beside a compact offer
+and finish controls on a neutral surface. The phone sample put the gallery above
+the offer. A region prompt and cookie layer were closed before the unobstructed
+samples. Exact computed font metrics and gallery interaction were not established:
+automated measurement and selector attempts timed out. Describe proportions as
+observations or estimates rather than measurements.
+
+[Flos's German homepage](https://flos.com/de/de/) was a secondary study at wide,
+phone and panel widths, with a lower desktop category view. Its large campaign
+product image gives way to room-context category photography. The carousel
+changed products between samples, so these are layout observations rather than
+matched product-state comparisons. Checkout, menus and full-page behavior were
+not assessed. Do not import its seasonal offer, discounts, customer claims or
+navigation ecosystem into a fictional one-product shop.
+
+The selected Aster translation uses the Louis Poulsen gallery/offer relationship
+with the product's own imagery and facts. Familiar local type and rounded controls
+honour the user's explicit preferences instead of reproducing proprietary serif
+type, rule lines, badges, arrows or brand assets. The compact type hierarchy,
+neutral space and actual product scale must survive at the user's panel width,
+not only on a wide desktop. This records a proposed adaptation and a rejected
+predecessor; it does not establish acceptance of the new result.
+
 Build the actual product composition, not a renamed screenshot of another business.
 On a software landing page, give the software's promised outcome a central role.
 Choose the example for the visitor's decision, not just the mechanism used to make

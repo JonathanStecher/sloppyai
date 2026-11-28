@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { assertNotAborted, atomicWrite, hash, READ_FLAGS, readBounded, safeChild } from './util.mjs';
 import { isTestFixture } from './checks/scope.mjs';
+import { DEFAULT_VIEWPORTS } from './assets.mjs';
 
 const offlineOrigin = 'http://sloppyai.local';
 const types = {
@@ -12,10 +13,6 @@ const types = {
   '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff',
   '.ttf': 'font/ttf', '.otf': 'font/otf', '.vtt': 'text/vtt'
 };
-const viewports = [
-  { name: 'desktop', width: 1440, height: 900 },
-  { name: 'mobile', width: 390, height: 844 }
-];
 
 function getPlaywright(root) {
   for (const from of [path.join(root, 'package.json'), import.meta.url]) {
@@ -156,7 +153,7 @@ export async function captureVisual(result, options) {
   options.signal?.addEventListener('abort', abort, { once: true });
   try {
     for (const route of routes) {
-      for (const preset of viewports) {
+      for (const preset of visual?.viewports ?? DEFAULT_VIEWPORTS) {
         for (const theme of themes) {
           assertNotAborted(options.signal);
           if (Date.now() >= options.deadline) return { status: 'partial', reason: 'The browser evidence deadline elapsed.', captures };

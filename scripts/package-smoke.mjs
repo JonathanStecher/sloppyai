@@ -78,9 +78,12 @@ try {
   assert.equal(guidance.designReview.changeContract.explicit, false);
   const briefFile = path.join(temporary, 'design-brief.json');
   const designBrief = { referenceUse: 'style', references: ['https://www.framer.com/'], changeScope: 'restore', preferredDirection: 'The preferred warm introduction', requestedChanges: ['Restore the earlier composition'], preserve: ['Product facts and working controls'] };
-  await writeFile(briefFile, JSON.stringify({ designBrief }));
+  const viewports = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'panel', width: 859, height: 828 }, { name: 'mobile', width: 390, height: 844 }];
+  await writeFile(briefFile, JSON.stringify({ designBrief, visual: { viewports } }));
   const scoped = await exec(process.execPath, [path.join(installed, 'skills/sloppyai/scripts/sloppyai.mjs'), 'plan', artifact, '--config', briefFile, '--json', '--no-save'], { cwd: temporary });
   const portable = JSON.parse(scoped.stdout);
+  assert.deepEqual(portable.guidance.designReview.productComposition.deliveryViewports, viewports);
+  assert.ok(portable.plan.includes('panel 859x828'));
   assert.equal(portable.guidance.designReview.changeContract.scope, 'restore');
   assert.equal(portable.guidance.designReview.changeContract.explicit, true);
   assert.equal(portable.guidance.designReview.changeContract.preferredDirection, designBrief.preferredDirection);

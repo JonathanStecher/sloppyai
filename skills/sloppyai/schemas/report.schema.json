@@ -83,18 +83,18 @@
             "status": { "enum": ["captured", "partial", "unassessed", "not_applicable"] },
             "reason": { "type": "string", "maxLength": 500 },
             "captures": {
-              "type": "array", "maxItems": 24,
+              "type": "array", "maxItems": 48,
               "items": {
                 "type": "object", "required": ["status", "route", "viewport", "theme", "width", "height", "httpStatus"],
                 "properties": {
                   "status": { "enum": ["captured", "failed"] },
                   "route": { "type": "string", "maxLength": 2050 },
-                  "viewport": { "enum": ["desktop", "mobile"] },
+                  "viewport": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" },
                   "theme": { "enum": ["light", "dark"] },
                   "width": { "type": "integer" },
                   "height": { "type": "integer" },
                   "httpStatus": { "type": "integer" },
-                  "screenshot": { "type": ["string", "null"], "pattern": "^visual/[a-f0-9-]{36}/[0-9]+-(desktop|mobile)-(light|dark)\\.png$" },
+                  "screenshot": { "type": ["string", "null"], "pattern": "^visual/[a-f0-9-]{36}/[0-9]+-[a-z][a-z0-9-]{0,31}-(light|dark)\\.png$" },
                   "screenshotDigest": { "$ref": "#/definitions/digest" }
                 }
               }

@@ -18,6 +18,15 @@ transition. These are candidate relationships for this fictional lamp, not an
 accepted result, lighting template or requirement to generate several images.
 Do not silently replace the rejected baseline or infer acceptance of the revision.
 
+The desk/bedside revision was also rejected. At the inspected delivery size of
+859x828, its wider paired composition had disappeared into a heading, purchase
+controls and one large room photograph. This is an observed mismatch, not proof
+of the user's full reason for rejecting it. More photographs and a warm palette
+had not established acceptance. The user then chose a quiet architectural-lighting
+direction and requested major-brand styling. Follow that explicit direction;
+do not continue elaborating the rejected collage or generalise the preference
+to unrelated products.
+
 ## Move from facts to spatial decisions
 
 First name something real about the product, its use or the visitor's decision.
@@ -69,6 +78,14 @@ Check intermediate widths as well as wide and phone views. A paired image
 composition can crop away the product before the phone breakpoint is reached;
 zero document overflow does not establish good image framing. Recompose before
 forcing useful content into narrow columns, and inspect the resulting crop.
+
+Also inspect the actual delivery surface: the user's browser panel, embedded
+preview or presentation size. A 1440px showcase and a 390px phone capture can
+both miss the view the user is judging. Record the CSS viewport and any known
+zoom or surrounding chrome without inventing unknown values. Use a host capture
+or configured `visual.viewports` for that size; preserve the intended reference
+relationship there instead of presenting only the best-looking wide screenshot.
+The helper does not discover the user's window or validate taste automatically.
 
 Record the product anchor, content and image roles, selected reading order,
 type/control relationships, substitute-content question, phone translation and
