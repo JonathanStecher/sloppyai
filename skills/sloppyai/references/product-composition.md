@@ -65,6 +65,10 @@ quantity, cost and recovery. Inspect real desktop and phone renders at reading
 size. On a phone, decide what a visitor needs first; stacking desktop columns
 without reconsidering their order can bury the action or repeat the same image.
 Retain labels, keyboard behavior, focus, disclosure and accurate costs.
+Check intermediate widths as well as wide and phone views. A paired image
+composition can crop away the product before the phone breakpoint is reached;
+zero document overflow does not establish good image framing. Recompose before
+forcing useful content into narrow columns, and inspect the resulting crop.
 
 Record the product anchor, content and image roles, selected reading order,
 type/control relationships, substitute-content question, phone translation and
