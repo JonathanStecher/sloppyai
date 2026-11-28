@@ -56,6 +56,9 @@ imagery and controls, and reconstruct those relationships with the product's own
 content before comparing the renders. Plans and both hooks receive the same
 reference-translation scaffold. Its outcomes start unassessed; naming a brand or
 running a command does not complete the study or establish user acceptance.
+Match the main demonstration to the promised benefit: visual website improvement
+needs rendered evidence, even when the tool runs inside a coding agent. Keep code,
+terminal and text examples when they demonstrate the actual primary outcome.
 
 A generated first pass is not an accepted brand. When the user rejects the look,
 reconsider the named combination of type, palette, overlines, controls and icons.

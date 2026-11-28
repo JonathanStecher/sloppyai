@@ -58,7 +58,7 @@ are included in this skill.
 
 | Source and scope | Observed relationship | Useful application and limit |
 | --- | --- | --- |
-| [Framer](https://www.framer.com/), primary; 1280px desktop and 390px phone; top and builder/agent section | The compact header and left-aligned introduction share a content edge with a wide rounded product demonstration. Measured h1: 54px/54px, weight 500, -2.16px tracking and 782px box on desktop; 36px/36px and 350px box on phone. A lower section shows the editor doing actual work and then explains the steps; phone content stacks. | Reconstruct the edge alignment, type hierarchy, quiet action system and product evidence. The type measurements describe this capture, not recommended defaults. Use a substitute font with comfortable metrics. A CLI needs a truthful CLI or worked example, not an invented visual editor. Keep Framer's logo, font, media, blue glow and customer proof out of the adaptation. |
+| [Framer](https://www.framer.com/), primary; 1280px desktop and 390px phone; top and builder/agent section | The compact header and left-aligned introduction share a content edge with a wide rounded product demonstration. Measured h1: 54px/54px, weight 500, -2.16px tracking and 782px box on desktop; 36px/36px and 350px box on phone. A lower section shows the editor doing actual work and then explains the steps; phone content stacks. | Reconstruct the edge alignment, type hierarchy, quiet action system and product evidence. The type measurements describe this capture, not recommended defaults. Use a substitute font with comfortable metrics. Choose evidence of the promised outcome: a CLI that improves websites can show rendered results without inventing a visual editor. Keep Framer's logo, font, media, blue glow and customer proof out of the adaptation. |
 | [Linear](https://linear.app/), secondary; 1280px desktop and 390px phone top | A left-aligned introduction leads into a detailed, dark product surface. The headline, restrained text and generous space establish hierarchy before the interface. The phone view keeps the introduction readable while the wide product surface is selectively framed. | Use a readable foreground and a real product surface when those fit. A black background or tiny cropped interface does not create quality. A task-critical control should reflow rather than disappear in a promotional crop. |
 | [Stripe](https://stripe.com/en-de), secondary; regional redirect, desktop and phone top | The desktop introduction uses connected large text with a muted supporting passage, a clear action pair and a large colourful ribbon in the same composition. On phone the offer becomes shorter and the actions stack. | Study the relationship between prose, colour and action priority. Use the user's own material and facts. Do not copy Stripe's ribbon asset, proprietary type, commercial proof, announcement or financial claims. |
 | [Vercel](https://vercel.com/), secondary; desktop and phone top | A central luminous brand form anchors a sparse dark composition, with the offer and actions to one side and capabilities to the other. On phone the form, heading and full-width actions stack. | A strong existing brand asset can organize the page. This is a different system from the Framer study; do not append its glowing symbol to the Framer layout. A new free skill does not inherit Vercel's capabilities or customers. |
@@ -71,11 +71,21 @@ behavior were not assessed. Re-open references before relying on this dated stud
 ## Adapt, compare and repair
 
 Build the actual product composition, not a renamed screenshot of another business.
-On a software landing page, give the software's work a central role. If the software
-runs inside a coding agent, say that and show an honest command, source change or
-labelled worked example. A customer's unrelated website should not accidentally
+On a software landing page, give the software's promised outcome a central role.
+Choose the example for the visitor's decision, not just the mechanism used to make
+the change. For website-design improvement, show actual rendered before/after
+versions with clear labels, matched viewports and an honest account of how the
+result was made. Keep the installation command nearby when useful. A correct
+source-code repair alone does not demonstrate typography, composition or visual taste.
+A customer's unrelated website should not accidentally
 become the apparent product. Never fabricate results, customer logos, usage, scores,
 agent logs or controls that imply a product capability that does not exist.
+
+The execution model can be explained in installation or method copy. Running in
+a coding agent or terminal does not require making a code panel the main visual.
+A security tool can legitimately lead with a source finding; a writing tool can
+show a text revision; an operational CLI can show a terminal workflow. Preserve
+those useful examples when they fit the primary promised outcome.
 
 Compare the specimen and reference at the same widths and inspect both page scale
 and useful details. Check reading order, headline wrapping, space distribution,
@@ -100,6 +110,13 @@ that did not close the visual complaint. The next user request explicitly asked
 for major-brand design adaptation. The repair therefore changed the reference
 role and required a measured study, coherent reconstruction and software-focused
 demonstration. This records the failed assumption, not acceptance of a new design.
+
+The next homepage used an accurate, interactive HTML-sink repair as its main
+example. The user rejected that example too. It showed an implementation detail
+while the design-led pitch called for a visible website improvement. Its source
+and interaction checks passed; that did not make it relevant marketing evidence.
+The next repair therefore compares actual rendered website versions and labels
+the fictional case and method. Relevance and user acceptance still need review.
 
 ## Counterexamples that must survive
 

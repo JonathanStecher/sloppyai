@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.11
+
+- Match the main demonstration to the promised benefit: a design-led pitch needs rendered output, even when the tool runs in a coding agent or terminal.
+- Record the rejected HTML-sink hero example and preserve legitimate source, security, terminal and text demonstrations when they fit the primary outcome.
+- Send the demonstration-fit question through plans and both hooks, with regression and installed-tarball coverage; source checks still do not assign visual approval.
+
 ## 0.4.10
 
 - Added dated, bounded studies of Framer, Linear, Stripe and Vercel, plus a concrete reconstruction workflow for explicitly requested style adaptation.

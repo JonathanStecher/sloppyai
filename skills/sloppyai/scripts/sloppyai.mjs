@@ -28162,7 +28162,7 @@ var SKILL_ROOT = fileURLToPath(new URL(
   true ? "../" : "../skills/sloppyai/",
   import.meta.url
 ));
-var VERSION = "0.4.10";
+var VERSION = "0.4.11";
 var DOMAINS = ["accessibility", "ux", "copy", "performance", "security", "engineering", "design", "media", "rights", "devex"];
 var SEVERITIES = ["critical", "high", "medium", "low", "suggestion"];
 var PENALTIES = { critical: 25, high: 12, medium: 6, low: 2, suggestion: 0 };
@@ -38591,6 +38591,7 @@ function improvementGuidance(result) {
             { id: "reference_reconstruction", question: "For an explicit style adaptation, which primary system was inspected at desktop and phone widths, what measured or observed specification was reconstructed with this product's actual content, and what matched rendered comparison supports the transfer? For quality-only research, which execution criteria transfer without importing the visual skin? Keep research, implementation, behavior and acceptance outcomes separate." },
             { id: "product_direction", question: "Which visual decisions follow from this audience, task, content and accepted identity?" },
             { id: "surface_purpose_and_story", question: "Is this an operating screen, a product landing page or a mixture? For a landing page, how do the offer, focal visual, reading progression and useful demonstration help a new visitor understand and choose the actual product, without inventing proof or replacing an accepted direct-to-tool experience?" },
+            { id: "demonstration_fit", question: "What primary benefit does the page promise, and does the main example visibly demonstrate that benefit? For a website-design improvement, compare actual rendered versions with honest attribution; a correct source-code repair alone does not show visual improvement. Keep source, terminal, text or security examples when those outcomes fit the actual pitch. Do not invent a standalone product interface or infer user acceptance from a working example." },
             { id: "identity_acceptance", question: "Which identity choices did the user accept, which were generated defaults, and which were rejected? If an earlier direction is preferred, what should be restored, and which requested type, control or copy refinements can be made within it without replacing the page purpose or composition?" },
             { id: "decoration_purpose", question: "Which overlines, subtitles, FAQ blocks, section numbers, separators, type emphasis and icons supply needed information, and which were generated defaults or rejected choices? Are real labels, controls, focus and state information preserved?" },
             { id: "different_assumption", question: "If the look was rejected, which materially different approach was compared with the same content and required behavior?" },

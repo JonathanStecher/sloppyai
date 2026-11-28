@@ -62,6 +62,7 @@ try {
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.acceptedExampleGuideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/accepted-refinement.md'), 'utf8'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'accepted_execution_transfer'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'surface_purpose_and_story'));
+  assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'demonstration_fit'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'alternative_independence'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'type_and_control_language'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'proportion_and_familiarity'));
