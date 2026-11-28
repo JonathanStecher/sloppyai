@@ -1,8 +1,8 @@
 # Learn from an accepted refinement
 
 Use a positive example to improve judgment, not to make the next product look
-like it. This guide records an accepted SHORT STAY direction and a method for
-transferring its useful relationships. It updates agent instructions and examples;
+like it. This guide records accepted SHORT STAY and WAYLINE directions and a method
+for transferring their useful relationships. It updates agent instructions and examples;
 it does not train model weights or automatically establish visual quality.
 
 ## SHORT STAY: what changed and what survived
@@ -38,6 +38,52 @@ approve every detail or make the implementation a universal layout. Do not
 transfer its navy palette, photo scale, floating white offer panel, font family,
 exact radii or section sequence simply because the example was accepted.
 
+## WAYLINE: product evidence and the decision together
+
+WAYLINE is a fictional cycling-route planner. A normal Codex first pass was
+frozen before applying the unchanged sloppy.ai 0.4.13 guide. Both were made
+sequentially in the same session with shared context, so this was not a blind or
+independent model benchmark. The user accepted the overall refined direction on
+2026-11-28 and then requested that the pipeline learn from it. This is attributed
+directional acceptance, not approval of every detail or a measured conversion gain.
+
+Both versions kept three sample loops, their distance, time, climbing and surface,
+native route choice, selected map and elevation profile, and session-only saving.
+The normal first pass already worked and was not deliberately exaggerated. Its
+centered introduction and feature cards placed the actual planner below the
+initial view. The refinement changed how a visitor encounters the product:
+
+| Observed change | Local reason | Transferable question |
+| --- | --- | --- |
+| Authored cartography became the lead product evidence. | A rider chooses where to ride; the map makes the route concrete. | What output, subject or useful view can this product show for itself? |
+| Route choice, distance, time, climbing and saving formed one compact decision group. | Those facts inform the same choice and should be readable together. | Which facts, choices and action belong together at this decision? |
+| A route-selection spread was chosen over a full-width panorama. | At 859x828 the panorama pushed Save below the initial view, while the spread kept it beside the map. | Which composition preserves the important relationship at the actual delivery size? |
+| The phone view placed Save after the ride facts and before the longer description. | Simply stacking the desktop material had buried the action. | What reading order makes the useful decision accessible on this smaller surface? |
+| Normal Inter type, blue-grey map surfaces and an orange route continued into selection and saved states. | Familiar metrics supported the information while original cartography supplied character. | Does this product's visual identity continue through its useful states without requiring novel type or controls? |
+| A factual route comparison replaced repeated benefit pitches. | A visitor can compare actual ride differences instead of reading the same promise again. | What supporting content adds a distinct piece of evidence or resolves a real choice? |
+
+The recorded Chromium test covered both planners at 1440x900, 859x828, 390x844 and
+320x844, plus no-script output. It checked route facts, all three selected paths
+remaining inside the map, profile updates, native keyboard selection, save/unsave,
+removal, empty state, Escape, focus return, resizing and reload. A phone action
+placement issue and a measured 4.05:1 unselected-text contrast were repaired and
+rechecked. Comparison controls were tested separately. A source check did not
+produce a design score gain; the visual interpretation and user feedback supplied
+separate evidence.
+
+These observations are limited to the recorded samples. The routes and geography
+are illustrative, saves last for the visit, and no real routing, navigation, live
+conditions, account or payment exists. Real devices, other browsers, complete
+assistive technology and commercial effectiveness were not assessed. The public
+guide requires no private platform source, images, reports or credentials.
+
+Leave WAYLINE's map, blue-grey/orange treatment, exact type sizes, route data,
+spread and table with that product. A music library may need audio evidence; a
+document tool may need readable output; a shop may need product views and cost.
+No map, dashboard, large graphic, comparison table or above-the-fold action is a
+universal requirement. Transfer the reason a relationship helped, then inspect
+fresh evidence for the new product.
+
 ## Apply the lesson to another product
 
 1. Name this product's actual offer, visitor decision, accepted identity and useful
@@ -54,6 +100,13 @@ exact radii or section sequence simply because the example was accepted.
 5. Compare the preferred baseline and current desktop and phone renders, one
    useful lower section and affected states. Record source revisions, viewports,
    requested improvement, preserved behavior and coverage gaps separately.
+
+Plans and both hooks expose `acceptedExecutionTransfer` with the historical
+case names and acceptance scope, a local transfer study and fresh unassessed
+outcomes. Record the source relationship, local product reason, product-owned
+evidence, related decision group, initial view and reflow, state continuity and
+what must remain with the source example. Its historical acceptance does not
+populate the new artifact's acceptance or change automated ratings.
 
 For example, sloppy.ai can show a clearly labelled fictional before/after and
 put its real install command near that demonstration. Its lime/pink identity and

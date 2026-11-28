@@ -64,6 +64,11 @@ test('accepted-example guidance stays contextual for text tools, comparison layo
     assert.ok(design.qualityWorkflow.checks.some(item => item.id === 'accepted_execution_transfer'));
     assert.ok(design.criteria.every(item => item.status === 'not_assessed' && item.score === null));
     assert.deepEqual(result.report.reviewerAssessments, []);
+    const transfer = design.acceptedExecutionTransfer;
+    assert.ok(transfer.acceptedExamples.some(example => example.id === 'wayline' && example.acceptanceScope === 'overall_direction'));
+    assert.equal(transfer.status, 'not_assessed');
+    assert.deepEqual(transfer.evidence, []);
+    assert.ok(transfer.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
     assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), source);
     assert.equal(await readFile(path.join(f.target, 'style.css'), 'utf8'), css);
     const guide = await readFile(design.qualityWorkflow.acceptedExampleGuideFile, 'utf8');
@@ -71,6 +76,26 @@ test('accepted-example guidance stays contextual for text tools, comparison layo
     assert.ok(guide.includes('Counterexamples that must survive'));
     assert.ok(!guide.includes('/Users/'));
   }
+});
+
+test('accepted case history does not populate a new artifact acceptance, mutate source or enter a code-only plan', async t => {
+  const source = '<!doctype html><html lang="en"><head><title>Report library</title></head><body><main><h1>Reports</h1><label>Find a report <input type="search"></label><button type="button">Search</button></main></body></html>';
+  const brief = { intent: 'The accepted plain report search', preserve: ['Text-first results', 'Search action', 'Existing composition'] };
+  const f = await fixture(t, { 'index.html': source, '.sloppyai.json': JSON.stringify({ designBrief: brief }) });
+  const { stdout } = await exec(process.execPath, ['skills/sloppyai/scripts/sloppyai.mjs', 'plan', f.target, '--json', '--no-save']);
+  const planned = JSON.parse(stdout);
+  const transfer = planned.guidance.designReview.acceptedExecutionTransfer;
+  assert.ok(transfer.acceptedExamples.some(example => example.id === 'wayline'));
+  assert.equal(transfer.outcomes.find(item => item.step === 'new_product_acceptance').status, 'not_assessed');
+  assert.ok(planned.plan.includes(transfer.instruction));
+  assert.deepEqual(planned.guidance.designReview.brief, brief);
+  assert.deepEqual(planned.findings, []);
+  assert.deepEqual(planned.guidance.steps, []);
+  assert.ok(planned.guidance.designReview.criteria.every(item => item.score === null));
+  assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), source);
+  const engineering = await audit(f.target, { config: { domains: ['engineering'] } });
+  assert.equal(improvementGuidance(engineering).designReview, undefined);
+  assert.deepEqual(engineering.report.reviewerAssessments, []);
 });
 
 test('a clean source scan leaves visual taste unassessed and preserves the supplied direction', async t => {

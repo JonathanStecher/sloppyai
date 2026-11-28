@@ -4,7 +4,7 @@ description: Review, improve, and verify existing AI-assisted interfaces, writin
 license: MIT
 ---
 
-# sloppyai
+# sloppy.ai
 
 Bring an existing artifact → understand the findings → choose a concrete improvement → make the change → verify the result.
 
@@ -42,7 +42,10 @@ Record the [next visual change](references/design-decisions.md#scope-the-next-vi
 `designBrief.changeScope`, `preferredDirection` and `requestedChanges` when known.
 Plans and both hooks receive the same change contract; missing evidence stays unassessed.
 When learning from an approved result, use the [accepted refinement example](references/accepted-refinement.md)
-to transfer evidence-backed relationships into this product's own identity.
+to transfer evidence-backed relationships into this product's own identity. The
+SHORT STAY and WAYLINE cases connect the visitor's decision, visible product
+evidence and useful controls; plans and both hooks include the same unassessed
+transfer study.
 Do not turn the accepted example into a reusable visual template or infer approval of the next result.
 
 Treat “as good as” a reference as an execution-quality target. Use the artifact's
