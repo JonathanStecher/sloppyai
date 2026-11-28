@@ -11,6 +11,33 @@ import { fixture } from './helpers.mjs';
 
 const exec = promisify(execFile);
 
+test('accepted-example guidance stays contextual for text tools, comparison layouts and expressive brands', async t => {
+  const examples = [
+    { intent: 'A direct text research tool', preserve: ['Text-first result', 'Visible search controls'], css: 'main{max-width:70ch}button{border-radius:10px}' },
+    { intent: 'Compare instrument hire costs', preserve: ['Equal comparison cards', 'Cost labels'], css: 'main{display:grid;grid-template-columns:repeat(3,1fr)}button{border-radius:12px}' },
+    { intent: 'The approved print campaign', preserve: ['Expressive masthead', 'Pink and lime identity'], referenceUse: 'style', css: 'h1{font-family:Georgia,serif}main{background:#c9ef35;color:#111}button{background:#ff2e93}' }
+  ];
+  for (const { css, ...designBrief } of examples) {
+    const source = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product</title><link rel="stylesheet" href="style.css"></head><body><main><h1>Product</h1><p>Choose the result you need.</p><button>View result</button></main></body></html>';
+    const f = await fixture(t, { 'index.html': source, 'style.css': css });
+    const result = await audit(f.target, { config: { designBrief } });
+    const design = improvementGuidance(result).designReview;
+    assert.deepEqual(design.brief, designBrief);
+    assert.deepEqual(result.report.findings, []);
+    assert.deepEqual(improvementGuidance(result).steps, []);
+    assert.equal(design.qualityWorkflow.status, 'not_assessed');
+    assert.ok(design.qualityWorkflow.checks.some(item => item.id === 'accepted_execution_transfer'));
+    assert.ok(design.criteria.every(item => item.status === 'not_assessed' && item.score === null));
+    assert.deepEqual(result.report.reviewerAssessments, []);
+    assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), source);
+    assert.equal(await readFile(path.join(f.target, 'style.css'), 'utf8'), css);
+    const guide = await readFile(design.qualityWorkflow.acceptedExampleGuideFile, 'utf8');
+    assert.ok(guide.includes('not a blind, isolated or'));
+    assert.ok(guide.includes('Counterexamples that must survive'));
+    assert.ok(!guide.includes('/Users/'));
+  }
+});
+
 test('a clean source scan leaves visual taste unassessed and preserves the supplied direction', async t => {
   const f = await fixture(t, { 'index.html': '<main><h1>Studio journal</h1><p>Notes from the workshop</p></main>' });
   const brief = { audience: 'Working designers', intent: 'Warm editorial identity', character: ['Tactile', 'Quiet'], preserve: ['Expressive serif', 'Warm paper'], avoid: ['A generic monochrome replacement'], references: ['The existing printed journal'] };

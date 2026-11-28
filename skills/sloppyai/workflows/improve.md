@@ -17,6 +17,9 @@ does not follow automatically.
    Record the [change contract](../references/design-decisions.md#scope-the-next-visual-change)
    when known. The reviewer and fixer receive the same preferred direction,
    requested changes and refinement, redesign or restoration scope.
+   For positive feedback, use the [accepted refinement example](../references/accepted-refinement.md).
+   Record which relationship helped, why it fits this product and what must not
+   transfer; earlier acceptance does not assess a new product's result.
 2. Find the root cause and choose a focused repair. Prefer existing services and
    components over a second path or manually patched materialized output.
    Include taste and appearance using [visual quality](../references/visual-quality.md):

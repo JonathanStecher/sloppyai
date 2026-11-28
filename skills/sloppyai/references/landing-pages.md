@@ -7,6 +7,10 @@ page. In the OFFBEAT example, the user rejected a working dark audio catalogue
 because it lacked a persuasive introduction and a positive visual identity.
 Passing playback and rental tests did not resolve that rejection.
 
+For a bounded positive example, read [the accepted SHORT STAY refinement](accepted-refinement.md).
+It connects readable product imagery, the offer and working controls while
+preserving facts and behavior; its composition and palette are not a template.
+
 A later pass added a large headline, a product render and a service story, but
 the user still found it template-like. Adding the usual marketing pieces had
 not created a visual system. Treat this as evidence to reconsider the image

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.9
+
+- Added the user-accepted SHORT STAY refinement as a bounded positive example, with matched content, functional observations and method limits.
+- Plans and both hooks now ask how an observed relationship fits the next product while retaining its own identity; the example supplies no automatic taste verdict or required visual template.
+- Added regression and installed-tarball coverage for the shared guidance and legitimate text-focused, expressive and comparison interfaces.
+
 ## 0.4.8
 
 - Added optional visual change scope, preferred direction and requested changes to the design brief; portable plans, reviewers and fixers receive the same unassessed change contract.
