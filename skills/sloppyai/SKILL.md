@@ -50,6 +50,12 @@ own audience, task and identity to choose its visual direction. Read
 [quality benchmarks](references/quality-benchmarks.md) when comparing quality,
 choosing art direction or revising a result the user finds generic. Explicit
 requests to match a reference's style remain valid within their stated scope.
+For explicit copying or style adaptation, use [reference reconstruction](references/reference-reconstruction.md):
+choose one primary system, inspect desktop and phone views, record type, geometry,
+imagery and controls, and reconstruct those relationships with the product's own
+content before comparing the renders. Plans and both hooks receive the same
+reference-translation scaffold. Its outcomes start unassessed; naming a brand or
+running a command does not complete the study or establish user acceptance.
 
 A generated first pass is not an accepted brand. When the user rejects the look,
 reconsider the named combination of type, palette, overlines, controls and icons.
@@ -72,6 +78,7 @@ Load only relevant references:
 | Taste, colour, typography, imagery and overall looks | [Visual quality](references/visual-quality.md) |
 | Rejected generic styling, overlines, font choices, buttons and icons | [Research-informed design decisions](references/design-decisions.md) |
 | Real product references, positive identity and art direction | [Product identity](references/product-identity.md) |
+| Explicit reference copying, major-brand research and style adaptation | [Reference reconstruction](references/reference-reconstruction.md) |
 | A redesign that still has the rejected layout, typography or controls | [Identity reset](references/identity-reset.md) |
 | Shared product, launch and short-form review | [Product and release checklist](references/release-review.md) |
 | Repair and verification steps for the agent | [Repair instructions](references/repairs.md) |

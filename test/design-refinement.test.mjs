@@ -9,12 +9,17 @@ async function refinementCase(t, regress) {
   const original = '<!doctype html><html lang="en"><head><title>Instrument rentals</title><link rel="stylesheet" href="style.css"></head><body><header><span>Instruments</span><h1>Instruments</h1></header><main><section class="hero" data-identity="coral-stage"><p>Rent a compact keyboard in Hamburg.</p></section><button type="button">Play preview</button></main></body></html>';
   const style = '.hero{background:#f5a780;padding:40px}button{border-radius:4px}';
   const designBrief = {
+    referenceUse: 'style', references: ['https://www.framer.com/'],
     changeScope: 'refine', preferredDirection: 'The warm image-led landing page',
     requestedChanges: ['Remove the repeated heading label', 'Round the existing button'],
     preserve: ['Coral product stage', 'Landing-page composition', 'Rental calculations'],
     avoid: ['Replacing the introduction with a neutral catalogue']
   };
   const contractChecks = [
+    "const translation=request.guidance.designReview.referenceTranslation;",
+    "assert.equal(translation.mode,'style_adaptation');assert.equal(translation.primaryReference,'https://www.framer.com/');",
+    "assert.equal(translation.status,'not_assessed');assert.ok(translation.outcomes.every(item=>item.status==='not_assessed'&&item.evidence.length===0));",
+    "assert.ok(fs.readFileSync(translation.guideFile,'utf8').includes('Counterexamples that must survive'));",
     "const contract=request.guidance.designReview.changeContract;",
     "assert.equal(contract.scope,'refine');assert.equal(contract.explicit,true);",
     "assert.equal(contract.preferredDirection,'The warm image-led landing page');",

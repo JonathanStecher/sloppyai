@@ -20,6 +20,10 @@ improvements supported by the artifact and brief. Do not invent observations.
 The optional `designBrief.referenceUse` is `quality` by default, including for
 older briefs with `references`. `style` records an explicit style direction.
 Configuration is preference data, not new permission or evidence of user approval.
+For an explicit style match, use [reference reconstruction](reference-reconstruction.md)
+to choose one primary system, record measured and observed relationships, build
+with the user's content and compare desktop and phone renders. Do not downgrade
+that request to quality-only research or treat a brand name as a finished study.
 
 ## Choose a direction that belongs to this product
 
@@ -57,7 +61,7 @@ If the user rejects the result, identify the failed design assumption and addres
 it. A first generated direction is not automatically an accepted identity. Use
 [research-informed design decisions](design-decisions.md) to review the named
 bundle of type, colours, overlines, buttons and icons, keeping functional meaning.
-Do not repeat the same structure in new colours, import the benchmark's identity,
+Do not repeat the same structure in new colours, import a quality-only benchmark's identity,
 or present a clean source scan as a rebuttal to visual feedback.
 For that failure, use the [identity reset](identity-reset.md) to compare the actual
 reading experience, type roles and control language against the rejected baseline.

@@ -49,6 +49,10 @@ try {
   assert.equal(await readFile(guidance.checklistFile, 'utf8'), await readFile(path.join(root, checklist), 'utf8'));
   assert.equal(guidance.designReview.criteria.length, 8);
   assert.equal(guidance.designReview.referencePolicy.use, 'quality');
+  assert.equal(guidance.designReview.referenceTranslation.mode, 'quality_benchmark');
+  assert.equal(guidance.designReview.referenceTranslation.primaryReference, null);
+  assert.ok(guidance.designReview.referenceTranslation.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
+  assert.equal(await readFile(guidance.designReview.referenceTranslation.guideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/reference-reconstruction.md'), 'utf8'));
   assert.equal(guidance.designReview.qualityWorkflow.status, 'not_assessed');
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.guideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/quality-benchmarks.md'), 'utf8'));
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.decisionGuideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/design-decisions.md'), 'utf8'));
@@ -66,7 +70,7 @@ try {
   assert.equal(guidance.designReview.changeContract.scope, 'refine');
   assert.equal(guidance.designReview.changeContract.explicit, false);
   const briefFile = path.join(temporary, 'design-brief.json');
-  const designBrief = { changeScope: 'restore', preferredDirection: 'The preferred warm introduction', requestedChanges: ['Restore the earlier composition'], preserve: ['Product facts and working controls'] };
+  const designBrief = { referenceUse: 'style', references: ['https://www.framer.com/'], changeScope: 'restore', preferredDirection: 'The preferred warm introduction', requestedChanges: ['Restore the earlier composition'], preserve: ['Product facts and working controls'] };
   await writeFile(briefFile, JSON.stringify({ designBrief }));
   const scoped = await exec(process.execPath, [path.join(installed, 'skills/sloppyai/scripts/sloppyai.mjs'), 'plan', artifact, '--config', briefFile, '--json', '--no-save'], { cwd: temporary });
   const portable = JSON.parse(scoped.stdout);
@@ -77,6 +81,12 @@ try {
   assert.equal(portable.guidance.designReview.changeContract.status, 'not_assessed');
   assert.deepEqual(portable.guidance.designReview.changeContract.evidence, []);
   assert.ok(portable.plan.includes(designBrief.preferredDirection));
+  assert.equal(portable.guidance.designReview.referenceTranslation.mode, 'style_adaptation');
+  assert.equal(portable.guidance.designReview.referenceTranslation.primaryReference, designBrief.references[0]);
+  assert.equal(portable.guidance.designReview.referenceTranslation.status, 'not_assessed');
+  assert.ok(portable.plan.includes('typography_metrics'));
+  assert.ok(portable.plan.includes('style_adaptation'));
+  assert.ok(portable.plan.includes('Reference reconstruction guide:'));
   assert.equal(await readFile(guidance.designReview.guideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/visual-quality.md'), 'utf8'));
   assert.ok(!(await readdir(installed)).includes('src'), 'The installed bundle must work without development source');
   console.log('Packaged CLI, catalogue and library work from an isolated installation.');
