@@ -72,6 +72,11 @@ positive identity for this product and carry it through the useful journey.
 When the user rejects the shared layout or combined visual system, use the
 [identity reset](references/identity-reset.md) to compare different reading
 experiences, type roles and controls rather than recolouring the same model.
+If a polished headline-and-photo page is still rejected, use
+[product composition](references/product-composition.md) to connect product facts
+to content roles, reading order, image roles and useful states. Plans and both
+hooks expose an unassessed composition study; a good image or successful command
+does not complete it or establish user acceptance.
 
 Load only relevant references:
 

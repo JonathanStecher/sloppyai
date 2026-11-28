@@ -52,6 +52,10 @@ does not follow automatically.
    If the user rejects the shared layout or combined type and control treatment,
    use [identity reset](../references/identity-reset.md). Compare different reading
    experiences, then recheck the exact rejected bundle in matched renders.
+   For a polished introduction that still feels interchangeable, use
+   [product composition](../references/product-composition.md). Connect actual
+   product facts to content roles and reading order, inspect the lower transition
+   and useful states, and keep the rejected baseline and acceptance outcome visible.
 3. For operational interfaces, list each repeated headline, secondary line, badge,
    icon and separator, and ask whether it conveys a decision, status, relationship
    or recovery path. Remove redundant ornament *only where task evidence supports it*.

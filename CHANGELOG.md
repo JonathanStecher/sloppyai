@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.12
+
+- Added a product-composition review grounded in the rejected first Aster refinement, with product anchors, content and image roles, reading order, phone recomposition and state continuity.
+- Plans and both hooks expose the same composition study with separate unassessed outcomes; source checks do not assign genericness or visual approval.
+- Preserve accepted plain interfaces and useful commerce templates, and distinguish proposed revisions from user acceptance.
+
 ## 0.4.11
 
 - Match the main demonstration to the promised benefit: a design-led pitch needs rendered output, even when the tool runs in a coding agent or terminal.

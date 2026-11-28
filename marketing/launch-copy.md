@@ -48,8 +48,8 @@ not a general writing benchmark or a customer result. Run it with
 
 ## Website comparison caption
 
-An intentionally exaggerated demo, with the same lamp, photo, €149 price and bag
-controls in both versions.
+An intentionally exaggerated demo with the same lamp, €149 price and bag controls.
+The redesign adds a bedside setting and a closer look at the shade.
 
 The [Aster example](https://sloppyai.vercel.app/examples/#aster) is a fictional
 comparison built to show a strong visual contrast. Do not describe its first

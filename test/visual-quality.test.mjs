@@ -11,6 +11,41 @@ import { fixture } from './helpers.mjs';
 
 const exec = promisify(execFile);
 
+test('composition planning retains rejected scope without creating a taste finding or changing the artifact', async t => {
+  const original = '<!doctype html><html lang="en"><head><title>Aster</title></head><body><main><h1>Aster Table Light</h1><p>Warm dimmable light, €149</p><button type="button">Add to bag</button></main></body></html>';
+  const brief = { intent: 'A fictional lamp product introduction', changeScope: 'redesign', requestedChanges: ['Stronger identity beyond a headline and product photo'], preserve: ['€149 price', 'Working bag'] };
+  const f = await fixture(t, { 'index.html': original, '.sloppyai.json': JSON.stringify({ designBrief: brief }) });
+  const { stdout } = await exec(process.execPath, ['skills/sloppyai/scripts/sloppyai.mjs', 'plan', f.target, '--json', '--no-save']);
+  const result = JSON.parse(stdout);
+  const study = result.guidance.designReview.productComposition;
+  assert.deepEqual(study.requestedChanges, brief.requestedChanges);
+  assert.equal(study.status, 'not_assessed');
+  assert.deepEqual(study.evidence, []);
+  assert.ok(study.studyFields.includes('content_roles') && study.studyFields.includes('substitute_content_check'));
+  assert.ok(study.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
+  assert.ok(result.plan.includes(study.guideFile));
+  assert.ok((await readFile(study.guideFile, 'utf8')).length > 1000);
+  assert.deepEqual(result.findings, []);
+  assert.ok(result.guidance.designReview.criteria.every(item => item.score === null));
+  assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), original);
+});
+
+test('composition guidance preserves accepted text tools and conventional shop layouts as legitimate counterexamples', async t => {
+  for (const intent of ['An accepted text-first search tool without imagery', 'An accepted conventional product page with one photo']) {
+    const brief = { intent, preserve: ['Existing composition', 'Familiar controls'] };
+    const f = await fixture(t, { 'index.html': '<!doctype html><html lang="en"><head><title>Find a product</title></head><body><main><h1>Find a product</h1><label>Search <input type="search"></label><button type="button">Search</button></main></body></html>' });
+    const result = await audit(f.target, { config: { designBrief: brief } });
+    const guidance = improvementGuidance(result);
+    assert.deepEqual(guidance.designReview.brief, brief);
+    assert.equal(guidance.designReview.changeContract.scope, 'refine');
+    assert.deepEqual(guidance.designReview.productComposition.requestedChanges, []);
+    assert.equal(guidance.designReview.productComposition.status, 'not_assessed');
+    assert.deepEqual(result.report.findings, []);
+    assert.deepEqual(guidance.steps, []);
+    assert.ok(guidance.designReview.productComposition.outcomes.every(item => item.status === 'not_assessed'));
+  }
+});
+
 test('accepted-example guidance stays contextual for text tools, comparison layouts and expressive brands', async t => {
   const examples = [
     { intent: 'A direct text research tool', preserve: ['Text-first result', 'Visible search controls'], css: 'main{max-width:70ch}button{border-radius:10px}' },

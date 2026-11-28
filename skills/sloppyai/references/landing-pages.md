@@ -63,6 +63,11 @@ resolve uncertainty; a selection or plan can support action. This is not a fixed
 hero/features/proof/pricing/FAQ recipe. Do not invent testimonials, usage numbers,
 capabilities or urgency to fill a supposed marketing requirement.
 
+If the result still feels interchangeable after a polished headline and photo,
+use [product composition](product-composition.md) to work from product facts to
+content and image roles, reading order and affected states. Preserve the rejected
+baseline; adding a prettier image does not establish that the objection is fixed.
+
 ## Make art direction carry meaning
 
 Design a few mutually supporting relationships rather than adding a fashionable
