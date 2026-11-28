@@ -39,14 +39,14 @@ skipped checks kept visible.
 ## Website comparison caption
 
 An intentionally exaggerated demo with the same lamp, €149 price and bag controls.
-The redesign adds a bedside setting and a closer look at the shade.
+The redesign uses a neutral product gallery and a compact purchase panel.
 
 The [Aster comparison](https://sloppyai.vercel.app/examples/#aster) was built as
 a fictional illustration. The first version is deliberately overdone; it is not
 an ordinary unprimed Codex result, a controlled model comparison or a promise of
 perfect design. The two working pages keep the original product photo,
 product facts, price and cart logic; the redesign adds a generated bedside scene
-and a detail crop. No real order or payment can be placed.
+and a neutral studio view. No real order or payment can be placed.
 
 ## Who it is for
 

@@ -25,13 +25,40 @@ command separately and supply the preview origin.
 ```
 
 For standalone HTML use a local index.html or select an HTML file.
-The browser captures each route on desktop and mobile and records measured
+By default, the browser captures each route on desktop and mobile and records measured
 overflow, unnamed buttons, page errors and resource failures. Capture
 contexts start fresh and allow ordinary reads on the selected origin.
 Use local preview data for review and representative authenticated journeys
 through approved project tests. Incomplete captures stay visible. Review
 the saved screenshots for actual hierarchy, copy, spacing and interaction
 states. The metrics address only the measured properties.
+
+By default the browser captures desktop at 1440x900 and mobile at 390x844.
+Set `visual.viewports` to replace that pair with one to four selected CSS sizes,
+including the actual delivery panel when known:
+
+```json
+{
+  "visual": {
+    "viewports": [
+      { "name": "desktop", "width": 1440, "height": 900 },
+      { "name": "panel", "width": 859, "height": 828 },
+      { "name": "mobile", "width": 390, "height": 844 }
+    ]
+  }
+}
+```
+
+Names are distinct lowercase slugs, up to 32 characters. Widths are 240–2560px
+and heights are 240–2160px. The existing `mobile` name retains mobile/touch
+emulation; other names label ordinary browser views. The helper does not discover
+the user's window or zoom. Route, theme, name and dimensions identify a comparable
+runtime capture, so changing dimensions does not silently verify a previous size.
+The report allows at most 48 route/viewport/theme captures. Custom names require
+a helper with the matching report schema; older helpers only know the default
+desktop and mobile presets.
+The browser deadline still bounds the full capture run. A supplied list selects
+only those views; do not claim missing sizes were checked or infer user acceptance.
 
 Set `visual.readySelector` to a visible CSS selector when every selected
 route needs a specific element to render before the screenshot is taken.

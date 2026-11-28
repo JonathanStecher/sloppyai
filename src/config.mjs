@@ -56,5 +56,7 @@ export async function loadConfig(root, options = {}) {
   }
   const names = config.checks.map(c => c.name);
   if (new Set(names).size !== names.length) fail('DUPLICATE_CHECK_NAME', 'Check names must be unique.', 'Give each check a stable, distinct name.');
+  const viewportNames = (config.visual?.viewports ?? []).map(item => item.name);
+  if (new Set(viewportNames).size !== viewportNames.length) fail('DUPLICATE_VIEWPORT_NAME', 'Viewport names must be unique.', 'Give each selected size a distinct stable name.');
   return { config, from, digest: hash(stable(config)) };
 }

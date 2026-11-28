@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { SEVERITIES, SKILL_ROOT } from './assets.mjs';
+import { DEFAULT_VIEWPORTS, SEVERITIES, SKILL_ROOT } from './assets.mjs';
 
 const referenceFor = {
   accessibility: 'accessibility.md',
@@ -56,12 +56,13 @@ function designChangeContract(brief = {}) {
   };
 }
 
-function productComposition(brief, guideFile) {
+function productComposition(brief, guideFile, visual) {
   return {
     guideFile,
     requestedChanges: brief?.requestedChanges ?? [],
     instruction: 'When a product introduction still feels generic, connect the product facts to content roles and reading order before styling another hero. Compare a different composition when the arrangement itself was rejected. Use the substitute-content check as a question, not an authorship detector; preserve an accepted plain or direct-to-tool experience.',
-    studyFields: ['product_anchor', 'content_roles', 'reading_order', 'image_roles', 'type_and_control_relationships', 'substitute_content_check', 'mobile_recomposition', 'state_continuity'],
+    studyFields: ['product_anchor', 'content_roles', 'reading_order', 'image_roles', 'type_and_control_relationships', 'substitute_content_check', 'mobile_recomposition', 'state_continuity', 'delivery_context'],
+    deliveryViewports: structuredClone(visual?.viewports ?? DEFAULT_VIEWPORTS),
     comparisonViews: ['desktop_top', 'phone_top', 'meaningful_lower_transition', 'affected_states'],
     outcomes: ['product_fit', 'composition', 'identity_continuity', 'useful_behavior', 'user_acceptance'].map(step => ({ step, status: 'not_assessed', evidence: [] })),
     status: 'not_assessed', evidence: [],
@@ -97,7 +98,7 @@ export function improvementGuidance(result) {
         brief: config.designBrief ?? {},
         changeContract: designChangeContract(config.designBrief),
         referenceTranslation: referenceTranslation(config.designBrief, reference('reference-reconstruction.md')),
-        productComposition: productComposition(config.designBrief, reference('product-composition.md')),
+        productComposition: productComposition(config.designBrief, reference('product-composition.md'), config.visual),
         referencePolicy: {
           use: config.designBrief?.referenceUse ?? 'quality',
           explicit: config.designBrief?.referenceUse !== undefined,
@@ -135,6 +136,7 @@ export function improvementGuidance(result) {
             { id: 'identity_continuity', question: 'What was created or strengthened across the whole page and useful states, and what current rendered evidence supports that judgment?' },
             { id: 'coherent_execution', question: 'How do type metrics, an imagery system, composition, surfaces and familiar controls form a product-specific visual system beyond the headline and hero image? What do current desktop and phone renders show about those relationships and the requested corner treatment in selection, costs and recovery?' },
             { id: 'product_specific_composition', question: 'Which product facts determine the content roles, reading order and image roles? If the arrangement was rejected, what different composition was compared? If another product could replace the words and image unchanged, which useful product-specific relationship is missing? Inspect the lower transition, phone recomposition and affected states; preserve accepted plain pages and do not require novelty or extra imagery.' },
+            { id: 'delivery_context', question: 'At the actual delivery width, zoom and surrounding context, does the selected reference relationship survive? Capture the real browser panel or configure visual.viewports when known. Compare the same view instead of inferring acceptance from a wider showcase screenshot, a default desktop/phone pair or a passing layout command.' },
             { id: 'rendered_critique', question: 'Which specific rendered weaknesses were improved at page and detail scale, and which remain?' },
             { id: 'preserved_behavior', question: 'Do meaningful content, controls, responsive states and recovery paths still work?' }
           ]

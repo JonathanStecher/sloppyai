@@ -6,7 +6,7 @@ import { improveLoop } from '../src/loop.mjs';
 import { fixture } from './helpers.mjs';
 
 async function refinementCase(t, regress) {
-  const original = '<!doctype html><html lang="en"><head><title>Instrument rentals</title><link rel="stylesheet" href="style.css"></head><body><header><span>Instruments</span><h1>Instruments</h1></header><main><section class="hero" data-identity="coral-stage"><p>Rent a compact keyboard in Hamburg.</p></section><button type="button">Play preview</button></main></body></html>';
+  const original = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Instrument rentals</title><link rel="stylesheet" href="style.css"></head><body><header><span>Instruments</span><h1>Instruments</h1></header><main><section class="hero" data-identity="coral-stage"><p>Rent a compact keyboard in Hamburg.</p></section><button type="button">Play preview</button></main></body></html>';
   const style = '.hero{background:#f5a780;padding:40px}button{border-radius:4px}';
   const designBrief = {
     referenceUse: 'style', references: ['https://www.framer.com/'],
@@ -33,6 +33,8 @@ async function refinementCase(t, regress) {
     "assert.deepEqual(composition.requestedChanges,contract.requestedChanges);assert.deepEqual(composition.evidence,[]);",
     "assert.ok(composition.outcomes.every(item=>item.status==='not_assessed'&&item.evidence.length===0));",
     "assert.ok(fs.existsSync(composition.guideFile));assert.ok(composition.studyFields.includes('mobile_recomposition'));",
+    "assert.ok(composition.deliveryViewports.some(view=>view.name==='panel'&&view.width===859&&view.height===828));",
+    "assert.ok(workflow.checks.some(item=>item.id==='delivery_context'));",
     "assert.ok(fs.readFileSync(workflow.acceptedExampleGuideFile,'utf8').includes('Counterexamples that must survive'));"
   ].join('\n');
   const preamble = "import fs from 'node:fs';import assert from 'node:assert/strict';const request=JSON.parse(fs.readFileSync(process.env.SLOPPYAI_REQUEST,'utf8'));";
@@ -42,7 +44,7 @@ async function refinementCase(t, regress) {
     "const duplicate=report.findings.find(item=>item.ruleId==='D02');",
     "const findings=duplicate?[{ruleId:'D02',anchor:duplicate.location.anchor,path:'index.html',severity:'low',confidence:'supported',evidence:'The fixture header repeats the same heading label.',recommendation:'Remove the repeated label while keeping the introduction.'}]:[];",
     "if(hidden)findings.push({ruleId:'D31',anchor:'preferred-hero',path:'style.css',line:1,severity:'medium',confidence:'supported',evidence:'Source fixture only: the protected hero is hidden with display:none. No rendered taste judgment is claimed.',recommendation:'Restore the preferred product introduction and retain the requested local refinements.'});",
-    "fs.writeFileSync(process.env.SLOPPYAI_REVIEW,JSON.stringify({inputDigest:request.inputDigest,reviewer:{name:'source-fixture reviewer',kind:'agent'},assessments:[{domain:'design',score:hidden?2:4,rationale:'This fixture tests preservation of an explicit direction separately from rental calculations.',evidence:hidden?'Source fixture: protected introduction is hidden; no pixels inspected.':'Source fixture: introduction and product stage remain; no pixels inspected.'}],findings}));"
+    "fs.writeFileSync(process.env.SLOPPYAI_REVIEW,JSON.stringify({inputDigest:request.inputDigest,runtimeDigest:request.runtimeDigest,reviewer:{name:'source-fixture reviewer',kind:'agent'},assessments:[{domain:'design',score:hidden?2:4,rationale:'This fixture tests preservation of an explicit direction separately from rental calculations.',evidence:hidden?'Source fixture: protected introduction is hidden; no pixels inspected.':'Source fixture: introduction and product stage remain; no pixels inspected.'}],findings}));"
   ].join('\n');
   const fixer = preamble + '\n' + contractChecks + '\n' + [
     "assert.ok(request.preservation.some(item=>item.contains.includes('coral-stage')));",
@@ -58,6 +60,7 @@ async function refinementCase(t, regress) {
   });
   const config = {
     designBrief,
+    visual: { themes: ['light'], viewports: [{ name: 'desktop', width: 1440, height: 900 }, { name: 'panel', width: 859, height: 828 }, { name: 'mobile', width: 390, height: 844 }] },
     preserve: [{ path: 'index.html', contains: ['coral-stage', 'Play preview'] }],
     checks: [{ name: 'rental rates', command: [process.execPath, '-e', "const assert=require('node:assert/strict');const fee=require('./rental.cjs');assert.equal(fee(3),24);assert.equal(fee(7),45);assert.equal(fee(14),75);"] }],
     reviewer: { name: 'source-fixture reviewer', command: [process.execPath, 'review.mjs'] },
@@ -69,7 +72,7 @@ async function refinementCase(t, regress) {
 
 test('reviewer and fixer receive the same focused change contract and preserve the preferred introduction', async t => {
   const { f, result, original, style } = await refinementCase(t, false);
-  assert.equal(result.summary.stopReason, 'target_met_assessed_scope');
+  assert.equal(result.summary.stopReason, 'target_met_assessed_scope', JSON.stringify({ runtime: result.report.runtime, findings: result.report.findings }));
   assert.equal(result.summary.repairRounds, 1);
   assert.ok(result.report.checksExecution.every(check => check.status === 'passed'));
   assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), original.replace('<span>Instruments</span>', ''));

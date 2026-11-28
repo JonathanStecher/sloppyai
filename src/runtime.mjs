@@ -51,7 +51,7 @@ export function attachRuntime(report, runtime) {
 export function runtimeRegressed(before, after) {
   if (before?.projectImages?.some(previous => previous.status === 'captured' &&
     !after?.projectImages?.some(current => current.path === previous.path && current.status === 'captured'))) return true;
-  const match = (a, b) => a.route === b.route && a.viewport === b.viewport && a.theme === b.theme;
+  const match = (a, b) => a.route === b.route && a.viewport === b.viewport && a.theme === b.theme && a.width === b.width && a.height === b.height;
   return before?.visual.captures.some(previous => {
     if (previous.status !== 'captured') return false;
     const current = after?.visual.captures.find(capture => match(previous, capture));

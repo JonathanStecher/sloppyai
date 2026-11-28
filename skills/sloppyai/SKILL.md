@@ -77,6 +77,9 @@ If a polished headline-and-photo page is still rejected, use
 to content roles, reading order, image roles and useful states. Plans and both
 hooks expose an unassessed composition study; a good image or successful command
 does not complete it or establish user acceptance.
+Inspect the actual delivery surface as well as wide and phone specimens. Record
+a known browser-panel size in `visual.viewports` or obtain a host capture; the
+default two viewports do not establish that the user saw the intended composition.
 
 Load only relevant references:
 

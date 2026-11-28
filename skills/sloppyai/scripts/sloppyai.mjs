@@ -28162,7 +28162,11 @@ var SKILL_ROOT = fileURLToPath(new URL(
   true ? "../" : "../skills/sloppyai/",
   import.meta.url
 ));
-var VERSION = "0.4.12";
+var VERSION = "0.4.13";
+var DEFAULT_VIEWPORTS = Object.freeze([
+  Object.freeze({ name: "desktop", width: 1440, height: 900 }),
+  Object.freeze({ name: "mobile", width: 390, height: 844 })
+]);
 var DOMAINS = ["accessibility", "ux", "copy", "performance", "security", "engineering", "design", "media", "rights", "devex"];
 var SEVERITIES = ["critical", "high", "medium", "low", "suggestion"];
 var PENALTIES = { critical: 25, high: 12, medium: 6, low: 2, suggestion: 0 };
@@ -28397,6 +28401,8 @@ async function loadConfig(root2, options = {}) {
   }
   const names = config.checks.map((c) => c.name);
   if (new Set(names).size !== names.length) fail("DUPLICATE_CHECK_NAME", "Check names must be unique.", "Give each check a stable, distinct name.");
+  const viewportNames = (config.visual?.viewports ?? []).map((item) => item.name);
+  if (new Set(viewportNames).size !== viewportNames.length) fail("DUPLICATE_VIEWPORT_NAME", "Viewport names must be unique.", "Give each selected size a distinct stable name.");
   return { config, from, digest: hash(stable(config)) };
 }
 
@@ -38545,12 +38551,13 @@ function designChangeContract(brief = {}) {
     assurance: "Planning guidance, not automatic scope enforcement or a taste verdict. The refine default does not override the user's requested redesign or restoration. A direction label does not load or verify a baseline."
   };
 }
-function productComposition(brief, guideFile) {
+function productComposition(brief, guideFile, visual) {
   return {
     guideFile,
     requestedChanges: brief?.requestedChanges ?? [],
     instruction: "When a product introduction still feels generic, connect the product facts to content roles and reading order before styling another hero. Compare a different composition when the arrangement itself was rejected. Use the substitute-content check as a question, not an authorship detector; preserve an accepted plain or direct-to-tool experience.",
-    studyFields: ["product_anchor", "content_roles", "reading_order", "image_roles", "type_and_control_relationships", "substitute_content_check", "mobile_recomposition", "state_continuity"],
+    studyFields: ["product_anchor", "content_roles", "reading_order", "image_roles", "type_and_control_relationships", "substitute_content_check", "mobile_recomposition", "state_continuity", "delivery_context"],
+    deliveryViewports: structuredClone(visual?.viewports ?? DEFAULT_VIEWPORTS),
     comparisonViews: ["desktop_top", "phone_top", "meaningful_lower_transition", "affected_states"],
     outcomes: ["product_fit", "composition", "identity_continuity", "useful_behavior", "user_acceptance"].map((step) => ({ step, status: "not_assessed", evidence: [] })),
     status: "not_assessed",
@@ -38584,7 +38591,7 @@ function improvementGuidance(result) {
         brief: config.designBrief ?? {},
         changeContract: designChangeContract(config.designBrief),
         referenceTranslation: referenceTranslation(config.designBrief, reference("reference-reconstruction.md")),
-        productComposition: productComposition(config.designBrief, reference("product-composition.md")),
+        productComposition: productComposition(config.designBrief, reference("product-composition.md"), config.visual),
         referencePolicy: {
           use: config.designBrief?.referenceUse ?? "quality",
           explicit: config.designBrief?.referenceUse !== void 0,
@@ -38620,6 +38627,7 @@ function improvementGuidance(result) {
             { id: "identity_continuity", question: "What was created or strengthened across the whole page and useful states, and what current rendered evidence supports that judgment?" },
             { id: "coherent_execution", question: "How do type metrics, an imagery system, composition, surfaces and familiar controls form a product-specific visual system beyond the headline and hero image? What do current desktop and phone renders show about those relationships and the requested corner treatment in selection, costs and recovery?" },
             { id: "product_specific_composition", question: "Which product facts determine the content roles, reading order and image roles? If the arrangement was rejected, what different composition was compared? If another product could replace the words and image unchanged, which useful product-specific relationship is missing? Inspect the lower transition, phone recomposition and affected states; preserve accepted plain pages and do not require novelty or extra imagery." },
+            { id: "delivery_context", question: "At the actual delivery width, zoom and surrounding context, does the selected reference relationship survive? Capture the real browser panel or configure visual.viewports when known. Compare the same view instead of inferring acceptance from a wider showcase screenshot, a default desktop/phone pair or a passing layout command." },
             { id: "rendered_critique", question: "Which specific rendered weaknesses were improved at page and detail scale, and which remain?" },
             { id: "preserved_behavior", question: "Do meaningful content, controls, responsive states and recovery paths still work?" }
           ]
@@ -38665,10 +38673,6 @@ var types = {
   ".otf": "font/otf",
   ".vtt": "text/vtt"
 };
-var viewports = [
-  { name: "desktop", width: 1440, height: 900 },
-  { name: "mobile", width: 390, height: 844 }
-];
 function getPlaywright(root2) {
   for (const from of [path10.join(root2, "package.json"), import.meta.url]) {
     const require2 = createRequire(from);
@@ -38850,7 +38854,7 @@ async function captureVisual(result, options) {
   options.signal?.addEventListener("abort", abort, { once: true });
   try {
     for (const route of routes) {
-      for (const preset of viewports) {
+      for (const preset of visual?.viewports ?? DEFAULT_VIEWPORTS) {
         for (const theme of themes) {
           assertNotAborted(options.signal);
           if (Date.now() >= options.deadline) return { status: "partial", reason: "The browser evidence deadline elapsed.", captures };
@@ -38971,7 +38975,7 @@ function attachRuntime(report, runtime) {
 }
 function runtimeRegressed(before, after) {
   if (before?.projectImages?.some((previous) => previous.status === "captured" && !after?.projectImages?.some((current) => current.path === previous.path && current.status === "captured"))) return true;
-  const match = (a, b) => a.route === b.route && a.viewport === b.viewport && a.theme === b.theme;
+  const match = (a, b) => a.route === b.route && a.viewport === b.viewport && a.theme === b.theme && a.width === b.width && a.height === b.height;
   return before?.visual.captures.some((previous) => {
     if (previous.status !== "captured") return false;
     const current = after?.visual.captures.find((capture) => match(previous, capture));
@@ -39951,6 +39955,7 @@ async function main(args = process.argv.slice(2)) {
           guidance.designReview.productComposition.instruction,
           `Composition study fields: ${guidance.designReview.productComposition.studyFields.join(", ")}.`,
           `Composition comparison views: ${guidance.designReview.productComposition.comparisonViews.join(", ")}.`,
+          `Delivery viewports: ${guidance.designReview.productComposition.deliveryViewports.map((view2) => `${view2.name} ${view2.width}x${view2.height}`).join(", ")}.`,
           guidance.designReview.productComposition.assurance,
           `Product composition guide: ${guidance.designReview.productComposition.guideFile}`,
           "",

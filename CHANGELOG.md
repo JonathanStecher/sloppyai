@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.13
+
+- Added bounded custom browser viewports, retaining the desktop/mobile defaults when none are configured, and dimension-aware runtime comparison.
+- Send the configured delivery sizes through plans and both hooks so a wide showcase cannot stand in for the actual browser panel.
+- Recorded the second Aster rejection, the selected quiet architectural direction and bounded Louis Poulsen/Flos reference study, without inferring visual acceptance.
+
 ## 0.4.12
 
 - Added a product-composition review grounded in the rejected first Aster refinement, with product anchors, content and image roles, reading order, phone recomposition and state continuity.
