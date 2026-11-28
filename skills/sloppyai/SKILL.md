@@ -120,8 +120,10 @@ skipped check is a coverage gap. A clean scoped result is legitimate.
 ## Check → improve → recheck
 
 The self-contained Node.js helper is `scripts/sloppyai.mjs` (Node 22.13+).
-Resolve its actual path from this skill directory. It does not call AI APIs or the
-network. Execute with an argument array or safely quoted paths using the host's tools.
+Resolve its actual path from this skill directory. Default source scans read local
+files without AI API calls or network access. Rendered review can access the
+selected preview origin, and configured commands need execution authorization.
+Execute with an argument array or safely quoted paths using the host's tools.
 
 Identify which findings and edits came from the coding agent. Show the relevant
 evidence, changed behavior and unverified checks so the user can review them before
