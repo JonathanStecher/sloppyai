@@ -1,65 +1,72 @@
 # Launch and announcement copy
 
-Copy assets for introducing sloppyai. Link readers to the
+Copy for introducing sloppy.ai. Link readers to the
 [usage article](../blog/how-to-use-sloppyai.md) or
 [public repository](https://github.com/JonathanStecher/sloppyai).
 
 ## Short announcement
 
-Remove AI slop from what you build. sloppyai helps your coding agent improve
-design and writing, fix bugs and security issues, and show what changed.
+sloppy.ai is a free, open-source skill for your coding agent to fix generic
+layouts, awkward copy, bugs and security issues in an existing project.
 
-Get started: https://github.com/JonathanStecher/sloppyai
+[Get started](https://github.com/JonathanStecher/sloppyai)
 
 ## Longer announcement
 
-Your AI-built project has a first version. Now make it easier to use and more
-reliable.
+Use sloppy.ai with your coding agent to review the project you already have.
+Ask for a design review, a copy rewrite or a fix for a specific problem while
+keeping the features you need.
 
-sloppyai helps your coding agent work on the project you already have: clearer
-interfaces, specific writing, working user flows, and repairs for bugs and
-supported security findings. It keeps useful features and deliberate style choices
-part of the brief.
+Findings include source locations and verification steps, with failed tests,
+skipped checks and unresolved issues kept visible. Review the changes and their
+evidence before shipping.
 
-Start with an audit or ask for improvements. After each round, review the changes,
-the checks that ran, the ratings and the issues that still need attention.
+The toolkit includes a portable skill, local CLI, reference catalogue and
+runnable examples.
 
-The project is open source and includes a portable skill, local CLI,
-documentation and a runnable example.
-
-Try it: https://github.com/JonathanStecher/sloppyai
+[Try it](https://github.com/JonathanStecher/sloppyai)
 
 ## Blog or newsletter introduction
 
-sloppyai is an open-source skill for improving websites, apps and content made
-with AI. Bring an existing project to your coding agent and ask for clearer
-design, better writing, bug fixes and security repairs. The
-[getting-started article](../blog/how-to-use-sloppyai.md) shows the installation,
-the prompt to use and how to inspect the result.
+sloppy.ai is an open-source skill for reviewing and improving work made with AI.
+Use it with your coding agent for design changes, clearer writing, bug fixes and
+security repairs. The [getting-started article](../blog/how-to-use-sloppyai.md)
+covers installation, a review prompt and how to inspect the result.
 
-## Demo caption
+## CLI demonstration caption
 
-In the included landing-page example, sloppyai removes restrictive zoom settings,
-adds the configured document language, makes the new-tab relationship explicit,
-and replaces a vague headline with “Export a report.”
+In the included landing-page fixture, sloppy.ai removes restrictive zoom
+settings, adds the configured document language, makes the new-tab relationship
+explicit and replaces a vague headline with “Export a report.”
 
-The run goes from four findings to zero. Its fixture-specific copy rating moves
-from 2/5 to 4/5. Save, Cancel and the reference link remain in the example.
+The authored run goes from four findings to zero, with its fixture-specific copy
+rating moving from 2/5 to 4/5. Save, Cancel and the reference link remain.
 
-These figures describe the authored demonstration. The demo uses deterministic
-hooks for that heading task; it is not a general writing benchmark or a customer
-result. Run it yourself with `npm run demo:hooks` from the repository checkout.
+Those figures describe a deterministic demonstration for that heading task,
+not a general writing benchmark or a customer result. Run it with
+`npm run demo:hooks` from the repository checkout.
+
+## Website comparison caption
+
+An intentionally exaggerated demo, with the same lamp, photo, €149 price and bag
+controls in both versions.
+
+The [Aster example](https://sloppyai.vercel.app/examples/#aster) is a fictional
+comparison built to show a strong visual contrast. Do not describe its first
+version as an ordinary unprimed model result or its refinement as proof of
+automatic perfect design.
 
 ## Compact product blurb
 
-sloppyai helps you remove AI slop and improve the project you already built.
-Use it with your coding agent for clearer design and writing, bug fixes and
-security repairs, with the evidence and remaining issues kept visible.
+Remove AI slop from your website with a free skill for your coding agent.
+Fix generic layouts, awkward copy, bugs and security issues while preserving the
+features you want to keep.
 
 ## Calls to action
 
-- [Improve your project](../blog/how-to-use-sloppyai.md#use-it-on-your-own-project)
-- [Try the example](../blog/how-to-use-sloppyai.md#try-the-example)
-- [Read why sloppyai exists](../ABOUT.md)
+- [Install the skill](../blog/how-to-use-sloppyai.md#use-it-on-your-own-project)
+- [Try the CLI example](../blog/how-to-use-sloppyai.md#try-the-example)
+- [Read about sloppy.ai](../ABOUT.md)
 
-Use [the product overview](README.md) for longer website sections and FAQ copy.
+The [product overview](README.md) keeps the current website copy and answers for
+documentation.
