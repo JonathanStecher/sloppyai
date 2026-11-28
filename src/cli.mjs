@@ -247,7 +247,8 @@ export async function main(args = process.argv.slice(2)) {
           ...guidance.designReview.qualityWorkflow.checks.map(item => `- ${item.question}`), '',
           ...guidance.designReview.criteria.map(item => `- ${item.title} (${item.ruleId}): Not assessed.`), '',
           `Visual review guide: ${guidance.designReview.guideFile}`, '',
-          `Quality benchmark guide: ${guidance.designReview.qualityWorkflow.guideFile}`, ''
+          `Quality benchmark guide: ${guidance.designReview.qualityWorkflow.guideFile}`, '',
+          `Accepted refinement guide: ${guidance.designReview.qualityWorkflow.acceptedExampleGuideFile}`, ''
         ] : []),
         `Checklist: ${guidance.checklistFile}`, `Repair guide: ${guidance.repairGuideFile}`, ''].join('\n');
       console.log(values.json ? JSON.stringify({ inputDigest: result.report.inputDigest, findings: actionable, plan, guidance }, null, 2) : plan);

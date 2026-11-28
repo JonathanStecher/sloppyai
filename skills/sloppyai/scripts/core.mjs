@@ -28156,7 +28156,7 @@ var SKILL_ROOT = fileURLToPath(new URL(
   true ? "../" : "../skills/sloppyai/",
   import.meta.url
 ));
-var VERSION = "0.4.8";
+var VERSION = "0.4.9";
 var DOMAINS = ["accessibility", "ux", "copy", "performance", "security", "engineering", "design", "media", "rights", "devex"];
 var SEVERITIES = ["critical", "high", "medium", "low", "suggestion"];
 var PENALTIES = { critical: 25, high: 12, medium: 6, low: 2, suggestion: 0 };
@@ -38522,6 +38522,7 @@ function improvementGuidance(result) {
           identityGuideFile: reference("product-identity.md"),
           identityResetGuideFile: reference("identity-reset.md"),
           landingPageGuideFile: reference("landing-pages.md"),
+          acceptedExampleGuideFile: reference("accepted-refinement.md"),
           status: "not_assessed",
           evidence: [],
           checks: [
@@ -38533,6 +38534,7 @@ function improvementGuidance(result) {
             { id: "different_assumption", question: "If the look was rejected, which materially different approach was compared with the same content and required behavior?" },
             { id: "reference_relationships", question: "Which relationships were observed in actual product websites, what principle transfers, and what identity or assets must remain with those references?" },
             { id: "positive_identity", question: "What positive identity follows from this product, and how do content, type, colour, imagery and interaction reinforce it beyond the removal of generic decoration?" },
+            { id: "accepted_execution_transfer", question: "When learning from an accepted example, which observed relationship helped the offer, imagery or working controls, what fact or task supports its use here, and which source styling must stay with the example? Compare the new product at matched widths and affected lower states; prior acceptance is not acceptance of this result." },
             { id: "composition_baseline", question: "When the layout was rejected, what reading order, content priority, image role and repeated spatial relationships caused that response?" },
             { id: "alternative_independence", question: "Do matched desktop and phone renders, including a grayscale comparison and useful lower section, show a different reading experience rather than two treatments of the rejected model?" },
             { id: "type_and_control_language", question: "How do real product names, prices, form labels, errors and normal/focus/selected controls express the chosen identity, and what rendered specimens support those decisions?" },

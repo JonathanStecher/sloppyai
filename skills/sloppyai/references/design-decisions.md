@@ -6,6 +6,10 @@ It supplements [visual quality](visual-quality.md) and
 [quality benchmarks](quality-benchmarks.md). It is agent guidance, not a font
 classifier, an automatic taste score or model-weight training.
 
+For positive feedback, use the [accepted refinement example](accepted-refinement.md).
+Carry useful relationships into the next product with a local reason and fresh
+evidence, rather than turning a successful composition into another template.
+
 For taste and character, continue with [real-product identity studies](product-identity.md).
 A useful purpose can be expressive as well as operational. Removing unsupported
 ornament does not supply a positive identity; do not stop at a generic neutral page.

@@ -20,7 +20,10 @@ async function refinementCase(t, regress) {
     "assert.equal(contract.preferredDirection,'The warm image-led landing page');",
     "assert.deepEqual(contract.requestedChanges,['Remove the repeated heading label','Round the existing button']);",
     "assert.ok(contract.preserve.includes('Coral product stage'));",
-    "assert.equal(contract.status,'not_assessed');assert.deepEqual(contract.evidence,[]);"
+    "assert.equal(contract.status,'not_assessed');assert.deepEqual(contract.evidence,[]);",
+    "const workflow=request.guidance.designReview.qualityWorkflow;assert.equal(workflow.status,'not_assessed');assert.deepEqual(workflow.evidence,[]);",
+    "assert.ok(workflow.checks.some(item=>item.id==='accepted_execution_transfer'));",
+    "assert.ok(fs.readFileSync(workflow.acceptedExampleGuideFile,'utf8').includes('Counterexamples that must survive'));"
   ].join('\n');
   const preamble = "import fs from 'node:fs';import assert from 'node:assert/strict';const request=JSON.parse(fs.readFileSync(process.env.SLOPPYAI_REQUEST,'utf8'));";
   const reviewer = preamble + '\n' + contractChecks + '\n' + [

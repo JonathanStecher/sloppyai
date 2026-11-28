@@ -41,6 +41,9 @@ cleanup request as a reason to replace the whole composition or page purpose.
 Record the [next visual change](references/design-decisions.md#scope-the-next-visual-change) with
 `designBrief.changeScope`, `preferredDirection` and `requestedChanges` when known.
 Plans and both hooks receive the same change contract; missing evidence stays unassessed.
+When learning from an approved result, use the [accepted refinement example](references/accepted-refinement.md)
+to transfer evidence-backed relationships into this product's own identity.
+Do not turn the accepted example into a reusable visual template or infer approval of the next result.
 
 Treat “as good as” a reference as an execution-quality target. Use the artifact's
 own audience, task and identity to choose its visual direction. Read
