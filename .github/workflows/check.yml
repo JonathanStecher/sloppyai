@@ -62,7 +62,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Select the installed Playwright Chromium
         run: node -e "console.log('SLOPPYAI_CHROMIUM=' + require('playwright').chromium.executablePath())" >> "$GITHUB_ENV"
-      - run: node --test test/runtime.test.mjs
+      - run: node --test test/runtime.test.mjs test/design-refinement.test.mjs
         env:
           SLOPPYAI_REQUIRE_BROWSER: '1'
       - run: npm run build
