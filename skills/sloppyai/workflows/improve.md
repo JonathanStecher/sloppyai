@@ -28,6 +28,12 @@ does not follow automatically.
    Use [quality benchmarks](../references/quality-benchmarks.md) when a reference
    sets the quality bar or a previous redesign was rejected. Translate execution
    strengths into product-specific criteria and repair the failed assumption.
+   When the user explicitly requests a design copy or style match, use
+   [reference reconstruction](../references/reference-reconstruction.md). Select
+   one primary system, study its real desktop and phone views, record its type,
+   geometry, imagery and controls, then render a specimen with this product's own
+   content. Compare the actual relationships before tuning details. Keep the
+   quality-only path valid and research, implementation and acceptance separate.
    For rejected overlines, type, colours, buttons or icons, read
    [research-informed decisions](../references/design-decisions.md). Audit their
    purpose together and compare a materially different approach with the same

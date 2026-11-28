@@ -16,6 +16,23 @@ const referenceFor = {
 
 const visualQualityRuleIds = ['D24', 'D25', 'D26', 'D27', 'D28', 'D29', 'D30', 'D31'];
 
+function referenceTranslation(brief, guideFile) {
+  const style = brief?.referenceUse === 'style';
+  return {
+    mode: style ? 'style_adaptation' : 'quality_benchmark',
+    primaryReference: brief?.references?.[0] ?? null,
+    guideFile,
+    instruction: style
+      ? 'Reconstruct one primary reference system before adapting it: study actual desktop and phone views, record its visual relationships, and render a specimen with this product\'s content. Apply the requested design relationships while keeping the product\'s own logo, facts, assets and useful behavior.'
+      : 'Study execution relationships without importing the reference\'s visual system. Choose this product\'s direction from its audience, task and accepted identity; quality-only research does not call for a style reconstruction.',
+    studyFields: ['dated_source_and_coverage', 'reading_order', 'typography_metrics', 'geometry_and_corners', 'colour_and_imagery', 'controls_and_states', 'mobile_translation', 'transfer_map'],
+    comparisonViews: ['desktop_top', 'phone_top', 'desktop_lower', 'phone_lower', 'affected_states'],
+    outcomes: ['reference_access', 'specification', 'adaptation', 'rendered_comparison', 'useful_behavior', 'user_acceptance'].map(step => ({ step, status: 'not_assessed', evidence: [] })),
+    status: 'not_assessed', evidence: [],
+    assurance: 'A planning scaffold, not a loaded reference, completed study, automatic visual finding or user approval. No network requests or source changes are made by creating this guidance.'
+  };
+}
+
 function designChangeContract(brief = {}) {
   const scope = brief.changeScope ?? 'refine';
   const instructions = {
@@ -66,6 +83,7 @@ export function improvementGuidance(result) {
         guideFile: reference('visual-quality.md'),
         brief: config.designBrief ?? {},
         changeContract: designChangeContract(config.designBrief),
+        referenceTranslation: referenceTranslation(config.designBrief, reference('reference-reconstruction.md')),
         referencePolicy: {
           use: config.designBrief?.referenceUse ?? 'quality',
           explicit: config.designBrief?.referenceUse !== undefined,
@@ -85,6 +103,7 @@ export function improvementGuidance(result) {
           evidence: [],
           checks: [
             { id: 'reference_intent', question: 'What is the reference being used to assess, and what current evidence supports that comparison?' },
+            { id: 'reference_reconstruction', question: 'For an explicit style adaptation, which primary system was inspected at desktop and phone widths, what measured or observed specification was reconstructed with this product\'s actual content, and what matched rendered comparison supports the transfer? For quality-only research, which execution criteria transfer without importing the visual skin? Keep research, implementation, behavior and acceptance outcomes separate.' },
             { id: 'product_direction', question: 'Which visual decisions follow from this audience, task, content and accepted identity?' },
             { id: 'surface_purpose_and_story', question: 'Is this an operating screen, a product landing page or a mixture? For a landing page, how do the offer, focal visual, reading progression and useful demonstration help a new visitor understand and choose the actual product, without inventing proof or replacing an accepted direct-to-tool experience?' },
             { id: 'identity_acceptance', question: 'Which identity choices did the user accept, which were generated defaults, and which were rejected? If an earlier direction is preferred, what should be restored, and which requested type, control or copy refinements can be made within it without replacing the page purpose or composition?' },

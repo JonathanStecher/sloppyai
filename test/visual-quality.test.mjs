@@ -295,3 +295,33 @@ test('the portable plan exposes unassessed visual criteria even when source find
   assert.ok(result.plan.includes(brief.intent));
   assert.ok(result.guidance.designReview.criteria.every(item => item.score === null && item.status === 'not_assessed'));
 });
+
+
+test('reference translation distinguishes an explicit style reconstruction from quality research without assessing either', async t => {
+  const f = await fixture(t, { 'index.html': '<!doctype html><html lang="en"><head><title>Studio journal</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><h1>Studio journal</h1><p>Notes from the workshop</p><button type="button">Read the notes</button></main></body></html>' });
+  for (const referenceUse of [undefined, 'quality', 'style']) {
+    const designBrief = { references: ['https://www.framer.com/', 'https://linear.app/'], preserve: ['Useful search', 'Approved light identity'], ...(referenceUse ? { referenceUse } : {}) };
+    const result = await audit(f.target, { config: { designBrief } });
+    const translation = improvementGuidance(result).designReview.referenceTranslation;
+    assert.equal(translation.mode, referenceUse === 'style' ? 'style_adaptation' : 'quality_benchmark');
+    assert.equal(translation.primaryReference, designBrief.references[0]);
+    assert.equal(translation.status, 'not_assessed');
+    assert.deepEqual(translation.evidence, []);
+    assert.deepEqual(translation.outcomes.map(item => item.step), ['reference_access', 'specification', 'adaptation', 'rendered_comparison', 'useful_behavior', 'user_acceptance']);
+    assert.ok(translation.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
+    assert.ok(translation.studyFields.includes('typography_metrics'));
+    assert.ok(translation.studyFields.includes('transfer_map'));
+    assert.deepEqual(translation.comparisonViews, ['desktop_top', 'phone_top', 'desktop_lower', 'phone_lower', 'affected_states']);
+    const guide = await readFile(translation.guideFile, 'utf8');
+    assert.ok(guide.includes('Counterexamples that must survive'));
+    assert.ok(guide.includes('Functional checks passed;'));
+    assert.ok(!guide.includes('/Users/'));
+    assert.deepEqual(result.report.findings, []);
+    assert.deepEqual(result.report.reviewerAssessments, []);
+    assert.deepEqual(improvementGuidance(result).steps, []);
+    assert.ok(improvementGuidance(result).designReview.criteria.every(item => item.score === null));
+  }
+  const plain = improvementGuidance(await audit(f.target)).designReview.referenceTranslation;
+  assert.equal(plain.primaryReference, null);
+  assert.equal(plain.status, 'not_assessed');
+});

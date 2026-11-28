@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.10
+
+- Added dated, bounded studies of Framer, Linear, Stripe and Vercel, plus a concrete reconstruction workflow for explicitly requested style adaptation.
+- Plans, reviewer hooks and fixer hooks share the reference role, primary reference, study fields, matched comparison views and separately unassessed outcomes. Quality-only research remains the default; source scans do not acquire visual verdicts.
+- Recorded the rejected removal-only homepage assumption and added regression, legitimate-counterexample and installed-tarball coverage for the new portable guidance.
+
 ## 0.4.9
 
 - Added the user-accepted SHORT STAY refinement as a bounded positive example, with matched content, functional observations and method limits.

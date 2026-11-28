@@ -19,6 +19,11 @@
    brief and rendered conditions. A passing structural check cannot verify taste.
    For a quality benchmark, verify the product-specific direction and execution
    criteria; visual resemblance to the reference is not evidence of equal quality.
+   For an explicit style match, compare the requested relationships against the
+   primary reference using the [reconstruction record](../references/reference-reconstruction.md).
+   Report reference access, specification, adaptation, rendered comparison,
+   useful behavior and user acceptance independently. Functional success cannot
+   close a rejected or unchanged visual repair.
 7. Compare compatible ratings, confirmed failures, review prompts, and new issues.
    A disappearing static warning is only 'not observed', not independent runtime closure.
 
