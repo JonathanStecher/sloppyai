@@ -34,6 +34,10 @@ does not follow automatically.
    geometry, imagery and controls, then render a specimen with this product's own
    content. Compare the actual relationships before tuning details. Keep the
    quality-only path valid and research, implementation and acceptance separate.
+   Check that the main example shows the promised benefit. A design-led pitch
+   needs visible rendered results; a source repair can be correct yet misplaced.
+   Preserve code, terminal, text and security examples when they fit the actual
+   primary outcome, and keep illustrative case attribution honest.
    For rejected overlines, type, colours, buttons or icons, read
    [research-informed decisions](../references/design-decisions.md). Audit their
    purpose together and compare a materially different approach with the same

@@ -325,3 +325,27 @@ test('reference translation distinguishes an explicit style reconstruction from 
   assert.equal(plain.primaryReference, null);
   assert.equal(plain.status, 'not_assessed');
 });
+
+
+test('demonstration-fit guidance preserves code and terminal examples without automatic visual findings', async t => {
+  const examples = [
+    { intent: 'A website-design improvement landing page', content: '<pre><code>Review the source</code></pre>' },
+    { intent: 'A source security reviewer', content: '<pre><code>target.textContent = note;</code></pre>' },
+    { intent: 'The accepted terminal workflow', content: '<pre><code>review project --local</code></pre>' }
+  ];
+  for (const { intent, content } of examples) {
+    const source = '<!doctype html><html lang="en"><head><title>Project review</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><h1>Review your project</h1>' + content + '</main></body></html>';
+    const f = await fixture(t, { 'index.html': source });
+    const result = await audit(f.target, { config: { designBrief: { intent, preserve: ['Useful source and terminal content'] } } });
+    const design = improvementGuidance(result).designReview;
+    const check = design.qualityWorkflow.checks.find(item => item.id === 'demonstration_fit');
+    assert.ok(check.question.includes('primary benefit'));
+    assert.ok(check.question.includes('source-code repair alone'));
+    assert.ok(check.question.includes('security examples'));
+    assert.deepEqual(result.report.findings, []);
+    assert.deepEqual(result.report.reviewerAssessments, []);
+    assert.ok(design.criteria.every(item => item.status === 'not_assessed' && item.score === null));
+    assert.equal(design.referenceTranslation.outcomes.find(item => item.step === 'user_acceptance').status, 'not_assessed');
+    assert.equal(await readFile(path.join(f.target, 'index.html'), 'utf8'), source);
+  }
+});

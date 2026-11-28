@@ -120,6 +120,9 @@ The agent reviews palette relationships, typography, composition, imagery,
 surfaces, component coherence, visual states and product character against the
 project's actual brief. These eight areas stay unassessed until rendered evidence
 is reviewed. A clean source scan does not establish good taste.
+Match the main demonstration to the promised benefit: website-design improvement
+needs rendered output, while code, terminal and text examples remain useful for
+their corresponding outcomes.
 
 An optional brief in `.sloppyai.json` preserves the intended direction:
 
