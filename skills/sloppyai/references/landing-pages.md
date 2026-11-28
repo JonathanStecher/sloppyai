@@ -11,6 +11,11 @@ For a bounded positive example, read [the accepted SHORT STAY refinement](accept
 It connects readable product imagery, the offer and working controls while
 preserving facts and behavior; its composition and palette are not a template.
 
+The same guide records WAYLINE's accepted cycling-planner direction: product
+evidence, choices, decision facts and saving work together in the first view.
+A useful demonstration can lead an introduction when that fits the visitor's
+task, without turning every product into a map or dashboard.
+
 A later pass added a large headline, a product render and a service story, but
 the user still found it template-like. Adding the usual marketing pieces had
 not created a visual system. Treat this as evidence to reconsider the image

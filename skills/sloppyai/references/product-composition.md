@@ -29,6 +29,12 @@ to unrelated products.
 
 ## Move from facts to spatial decisions
 
+For a positive worked case, see [the accepted WAYLINE refinement](accepted-refinement.md#wayline-product-evidence-and-the-decision-together).
+Its original cartography, route facts and saving controls formed one useful
+decision at the actual delivery size. Transfer that reasoning to the next
+product's own evidence; retain a plain introduction or a different visual system
+when it serves the visitor better.
+
 First name something real about the product, its use or the visitor's decision.
 Describe what that fact changes in the page. An adjective such as premium,
 modern or friendly does not make this decision.

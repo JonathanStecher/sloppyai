@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import os from 'node:os';
 import path from 'node:path';
-import { mkdtemp, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, writeFile, rm, realpath } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { loadCatalog } from '../src/catalog.mjs';
@@ -60,6 +60,13 @@ try {
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.identityResetGuideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/identity-reset.md'), 'utf8'));
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.landingPageGuideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/landing-pages.md'), 'utf8'));
   assert.equal(await readFile(guidance.designReview.qualityWorkflow.acceptedExampleGuideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/accepted-refinement.md'), 'utf8'));
+  const transfer = guidance.designReview.acceptedExecutionTransfer;
+  assert.ok((await realpath(transfer.guideFile)).startsWith((await realpath(installed)) + path.sep));
+  assert.equal(await readFile(transfer.guideFile, 'utf8'), await readFile(path.join(root, 'skills/sloppyai/references/accepted-refinement.md'), 'utf8'));
+  assert.ok(transfer.acceptedExamples.some(example => example.id === 'wayline' && example.acceptanceScope === 'overall_direction'));
+  assert.equal(transfer.status, 'not_assessed');
+  assert.ok(transfer.outcomes.every(item => item.status === 'not_assessed' && item.evidence.length === 0));
+  assert.ok(JSON.parse(planned.stdout).plan.includes(transfer.instruction));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'accepted_execution_transfer'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'surface_purpose_and_story'));
   assert.ok(guidance.designReview.qualityWorkflow.checks.some(item => item.id === 'demonstration_fit'));

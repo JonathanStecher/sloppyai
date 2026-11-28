@@ -20,6 +20,9 @@ does not follow automatically.
    For positive feedback, use the [accepted refinement example](../references/accepted-refinement.md).
    Record which relationship helped, why it fits this product and what must not
    transfer; earlier acceptance does not assess a new product's result.
+   Use the shared `acceptedExecutionTransfer` study to connect the next product's
+   own evidence, decision and useful action, then recheck its actual delivery view
+   and states. The WAYLINE case is an accepted direction, not a required map layout.
 2. Find the root cause and choose a focused repair. Prefer existing services and
    components over a second path or manually patched materialized output.
    Include taste and appearance using [visual quality](../references/visual-quality.md):

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.14
+
+- Recorded the user-accepted WAYLINE direction, its preserved working first pass, matched delivery views, phone repair and method limits alongside SHORT STAY.
+- Plans and both hooks now share an accepted-execution transfer study connecting local product evidence, related choices, useful action, reflow and state continuity. Historical example acceptance does not approve a new artifact or change scores.
+- Added portable-package and hook coverage while retaining legitimate plain, comparison and expressive interfaces without requiring maps, a new palette or an initial-view action.
+
 ## 0.4.13
 
 - Added bounded custom browser viewports, retaining the desktop/mobile defaults when none are configured, and dimension-aware runtime comparison.

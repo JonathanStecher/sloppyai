@@ -56,6 +56,21 @@ function designChangeContract(brief = {}) {
   };
 }
 
+function acceptedExecutionTransfer(guideFile) {
+  return {
+    guideFile,
+    instruction: 'Transfer an accepted relationship only when this product has a local reason for it. Connect the product decision to its own visible evidence, related choices and useful action, then recheck the actual delivery view and affected states. Keep an accepted plain interface, conventional comparison or expressive identity when it fits; neither a map nor an initial-view action is required for every product.',
+    acceptedExamples: [
+      { id: 'short-stay', acceptedOn: '2026-11-28', acceptanceScope: 'overall_direction' },
+      { id: 'wayline', acceptedOn: '2026-11-28', acceptanceScope: 'overall_direction' }
+    ],
+    studyFields: ['source_relationship', 'local_product_reason', 'product_owned_evidence', 'decision_group', 'initial_view_and_reflow', 'state_continuity', 'leave_with_example'],
+    outcomes: ['local_fit', 'rendered_comparison', 'functional_preservation', 'new_product_acceptance'].map(step => ({ step, status: 'not_assessed', evidence: [] })),
+    status: 'not_assessed', evidence: [],
+    assurance: 'Historical acceptance applies to the named example direction only. This scaffold does not approve a new artifact, require a visual template, inspect pixels, change source or alter scores. Current rendered evidence and the new product\'s acceptance remain separate.'
+  };
+}
+
 function productComposition(brief, guideFile, visual) {
   return {
     guideFile,
@@ -99,6 +114,7 @@ export function improvementGuidance(result) {
         changeContract: designChangeContract(config.designBrief),
         referenceTranslation: referenceTranslation(config.designBrief, reference('reference-reconstruction.md')),
         productComposition: productComposition(config.designBrief, reference('product-composition.md'), config.visual),
+        acceptedExecutionTransfer: acceptedExecutionTransfer(reference('accepted-refinement.md')),
         referencePolicy: {
           use: config.designBrief?.referenceUse ?? 'quality',
           explicit: config.designBrief?.referenceUse !== undefined,
@@ -127,7 +143,7 @@ export function improvementGuidance(result) {
             { id: 'different_assumption', question: 'If the look was rejected, which materially different approach was compared with the same content and required behavior?' },
             { id: 'reference_relationships', question: 'Which relationships were observed in actual product websites, what principle transfers, and what identity or assets must remain with those references?' },
             { id: 'positive_identity', question: 'What positive identity follows from this product, and how do content, type, colour, imagery and interaction reinforce it beyond the removal of generic decoration?' },
-            { id: 'accepted_execution_transfer', question: 'When learning from an accepted example, which observed relationship helped the offer, imagery or working controls, what fact or task supports its use here, and which source styling must stay with the example? Compare the new product at matched widths and affected lower states; prior acceptance is not acceptance of this result.' },
+            { id: 'accepted_execution_transfer', question: 'When learning from an accepted example, what local product decision supports the transfer? Identify its own visible evidence, related choices and useful action, then compare the actual delivery view, phone reflow and affected states. Keep the source palette, imagery, type and composition with its example unless explicitly requested; prior acceptance does not approve this result.' },
             { id: 'composition_baseline', question: 'When the layout was rejected, what reading order, content priority, image role and repeated spatial relationships caused that response?' },
             { id: 'alternative_independence', question: 'Do matched desktop and phone renders, including a grayscale comparison and useful lower section, show a different reading experience rather than two treatments of the rejected model?' },
             { id: 'type_and_control_language', question: 'How do real product names, prices, form labels, errors and normal/focus/selected controls express the chosen identity, and what rendered specimens support those decisions?' },

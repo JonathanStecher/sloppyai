@@ -1,6 +1,6 @@
 # Reviewer, fixer and check hooks
 
-Hooks let the controller use a caller-chosen agent or project tool. sloppyai does
+Hooks let the controller use a caller-chosen agent or project tool. sloppy.ai does
 not implement a model service or require an additional API key. The host/command
 decides whether it uses a subscription, network or paid provider.
 
@@ -45,6 +45,14 @@ style preference) and `qualityWorkflow`, an unassessed set of product-direction 
 rendered-critique prompts linked to the self-contained quality-benchmark guide.
 Neither object supplies a visual verdict. `designBrief.referenceUse` changes are
 bound to the input digest like the rest of the brief.
+
+`designReview.acceptedExecutionTransfer` links the self-contained accepted-example
+guide and records SHORT STAY and WAYLINE as historical acceptance of their overall
+directions. Its study connects a local product reason to the product's own evidence,
+related decision facts and action, delivery view, reflow and state continuity.
+Current outcomes, including `new_product_acceptance`, start `not_assessed` with
+empty evidence. The same object reaches plans and both hooks; it does not choose a
+palette, require a map or change ratings, findings or source.
 
 `designReview.changeContract` carries `designBrief.changeScope` (`refine`,
 `redesign`, `restore`), `preferredDirection`, `requestedChanges`, `preserve` and

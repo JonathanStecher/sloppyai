@@ -48,10 +48,16 @@ not a general writing benchmark or a customer result. Run it with
 
 ## Website comparison caption
 
-An intentionally exaggerated demo with the same lamp, €149 price and bag controls.
-The redesign uses a neutral product gallery and a compact purchase panel.
+A fictional cycling planner built first with Codex, then refined with sloppy.ai.
+Both versions use the same routes and saved-ride controls.
 
-The [Aster example](https://sloppyai.vercel.app/examples/#aster) is a fictional
+The [WAYLINE comparison](https://sloppyai.vercel.app/examples/wayline/) keeps the
+working first pass and changes the relationship between route selection, the map,
+ride facts and saving. The user accepted the overall refined direction. Both
+versions were made sequentially in the same session with shared context, so this
+is an illustrative test rather than an independent model benchmark.
+
+The earlier [Aster example](https://sloppyai.vercel.app/examples/#aster) is a fictional
 comparison built to show a strong visual contrast. Do not describe its first
 version as an ordinary unprimed model result or its refinement as proof of
 automatic perfect design.
